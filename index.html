@@ -6,9 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0068a3">
-  <title>PHB - Breakfast Reconciliation & Audit System</title>
+  <title>PHB - Sistem Audit & Rekonsiliasi Sarapan</title>
   
-  <!-- FAVICON INTEGRATION -->
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
 
@@ -37,14 +36,6 @@
               700: '#006196',
               800: '#004f7a',
               900: '#003a5b',
-            },
-            platinum: {
-              gold: '#ac9e7e',
-              lightgold: '#c5a880',
-              canvas: '#ebeff3',
-              card: '#ffffff',
-              border: '#dbe2ea',
-              input: '#f8fafc'
             }
           }
         }
@@ -75,16 +66,14 @@
     @media print {
       .no-print { display: none !important; }
       .print-only { display: block !important; }
-      body { background: white !important; color: black !important; font-size: 8pt; }
-      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
-      table { font-size: 7.5pt !important; }
-      th, td { padding: 3px 4px !important; }
+      body { background: white !important; color: black !important; font-size: 8.5pt; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
     }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col antialiased pb-24 lg:pb-8 selection:bg-brand-500 selection:text-white">
 
-  <!-- TOP HEADER / BRANDING -->
+  <!-- HEADER UTAMA -->
   <header class="bg-gradient-to-r from-[#0068a3] via-[#0076b5] to-[#0089cd] shadow-md border-b border-brand-700 sticky top-0 z-40 no-print pt-[env(safe-area-inset-top,0px)]">
     <div class="max-w-[1850px] mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
       
@@ -95,35 +84,43 @@
 
         <div class="min-w-0">
           <div class="flex items-center space-x-1.5">
-            <h1 class="text-xs sm:text-base font-extrabold text-white tracking-wide truncate">Breakfast Reconciliation</h1>
+            <h1 class="text-xs sm:text-base font-extrabold text-white tracking-wide truncate">Audit Sarapan Harian</h1>
             <span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-white/20 text-white border border-white/30 uppercase">FBM</span>
             <span id="syncStatus" class="px-1.5 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/40 text-emerald-100 border border-emerald-400/50 hidden">
-              <i class="fa-solid fa-cloud mr-0.5"></i>Synced
+              <i class="fa-solid fa-cloud mr-0.5"></i>Tersinkron
             </span>
           </div>
-          <p class="text-[10px] sm:text-[11.5px] text-blue-100/90 font-medium truncate hidden xs:block">Daily Audit, Actual Count, Loss Prevention &amp; Cost Control</p>
+          <p class="text-[10px] sm:text-[11.5px] text-blue-100/90 font-medium truncate hidden xs:block">Rekonsiliasi Kamar, Pencegahan Kebocoran &amp; Pengendalian Biaya</p>
         </div>
       </div>
 
       <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+        <!-- FITUR 3: TOMBOL ESTIMASI DAPUR -->
+        <button onclick="openKitchenModal()" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-[11px] sm:text-xs flex items-center space-x-1 shadow-sm active:scale-95 transition">
+          <i class="fa-solid fa-kitchen-set text-xs sm:text-sm"></i>
+          <span class="hidden md:inline">Estimasi Dapur</span>
+        </button>
+
+        <!-- FITUR 5: CETAK LAPORAN RINGKAS -->
+        <button onclick="printExecutiveReport()" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-[11px] sm:text-xs flex items-center space-x-1 shadow-sm active:scale-95 transition">
+          <i class="fa-solid fa-print text-xs sm:text-sm"></i>
+          <span class="hidden md:inline">Cetak PDF</span>
+        </button>
+
         <button onclick="openGuideModal()" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-[11px] sm:text-xs flex items-center space-x-1 shadow-sm active:scale-95 transition">
           <i class="fa-solid fa-circle-question text-xs sm:text-sm"></i>
-          <span class="hidden md:inline">Panduan Kolom</span>
+          <span class="hidden md:inline">Panduan SOP</span>
           <span class="md:hidden">Panduan</span>
         </button>
         <button id="btnOpenInputModal" onclick="openInputModal()" class="hidden md:flex px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-brand-700 font-extrabold text-xs items-center space-x-1.5 shadow-md active:scale-95 transition border border-white/80">
           <i class="fa-solid fa-plus-circle text-brand-600 text-sm"></i>
-          <span>+ Post-Breakfast Entry</span>
-        </button>
-        <button onclick="exportCSV()" class="hidden sm:flex px-3 py-1.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold items-center space-x-1 border border-white/30 transition">
-          <i class="fa-solid fa-file-excel text-emerald-300"></i>
-          <span class="hidden lg:inline">Export</span>
+          <span>+ Entri Rekonsiliasi</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- CONTROL PANEL & TABS & RATE SETTINGS -->
+  <!-- PANEL KONTROL, PERIODE & PENGATURAN TARIF -->
   <div class="bg-white border-b border-slate-200/90 shadow-sm no-print">
     <div class="max-w-[1850px] mx-auto px-3.5 sm:px-6 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       
@@ -134,21 +131,20 @@
         </div>
         <div class="flex items-center space-x-1">
           <select id="selMonth" onchange="changePeriod()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs text-slate-800 font-bold focus:outline-none focus:border-brand-600 shadow-sm">
-            <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
-            <option value="4">Apr</option><option value="5">Mei</option><option value="6">Jun</option>
-            <option value="7">Jul</option><option value="8">Agu</option><option value="9">Sep</option>
-            <option value="10">Okt</option><option value="11" selected>Nov</option><option value="12">Des</option>
+            <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+            <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+            <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+            <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
           </select>
           <select id="selYear" onchange="changePeriod()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs text-slate-800 font-bold focus:outline-none focus:border-brand-600 shadow-sm">
-            <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
           </select>
         </div>
-        <span id="periodBadge" class="text-[11px] font-black text-brand-700 px-2.5 py-1 rounded-lg bg-brand-50 border border-brand-200 shrink-0">Nov 2026</span>
+        <span id="periodBadge" class="text-[11px] font-black text-brand-700 px-2.5 py-1 rounded-lg bg-brand-50 border border-brand-200 shrink-0">-</span>
       </div>
 
       <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold w-full sm:w-auto">
         <button onclick="switchTab('daily')" id="tabBtn-daily" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-brand-600 text-white font-extrabold transition shadow-sm text-center">
-          <i class="fa-solid fa-table-list mr-1"></i>Harian
+          <i class="fa-solid fa-table-list mr-1"></i>Data Harian
         </button>
         <button onclick="switchTab('dashboard')" id="tabBtn-dashboard" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-white/80 transition text-center">
           <i class="fa-solid fa-chart-pie mr-1"></i>Ringkasan Audit
@@ -157,31 +153,31 @@
 
       <div class="w-full xl:w-auto overflow-x-auto pb-1 sm:pb-0">
         <div class="flex items-center space-x-2 text-xs bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 whitespace-nowrap min-w-max">
-          <span class="text-slate-500 font-bold text-[10.5px]"><i class="fa-solid fa-sliders text-brand-600 mr-1"></i>Rates:</span>
+          <span class="text-slate-500 font-bold text-[10.5px]"><i class="fa-solid fa-sliders text-brand-600 mr-1"></i>Standar Tarif:</span>
           
           <div class="flex items-center space-x-1">
-            <label class="text-[10px] sm:text-[11px] text-slate-600 font-medium">Extra Adult:</label>
+            <label class="text-[10px] sm:text-[11px] text-slate-600 font-medium">Dewasa Kasir:</label>
             <input type="number" id="cfgRateAdult" value="150000" step="1000" oninput="updateRateSettings()" class="w-20 sm:w-24 bg-white border border-slate-300 rounded-lg px-1.5 py-0.5 text-slate-800 font-bold font-mono text-right focus:outline-none focus:border-brand-600 text-xs shadow-inner">
           </div>
           
           <span class="text-slate-300">•</span>
           
           <div class="flex items-center space-x-1">
-            <label class="text-[10px] sm:text-[11px] text-slate-600 font-medium">Extra Kids:</label>
+            <label class="text-[10px] sm:text-[11px] text-slate-600 font-medium">Anak Kasir:</label>
             <input type="number" id="cfgRateKids" value="80000" step="1000" oninput="updateRateSettings()" class="w-16 sm:w-20 bg-white border border-slate-300 rounded-lg px-1.5 py-0.5 text-slate-800 font-bold font-mono text-right focus:outline-none focus:border-brand-600 text-xs shadow-inner">
           </div>
           
           <span class="text-slate-300">•</span>
 
           <div class="flex items-center space-x-1 bg-amber-50/80 px-2 py-0.5 rounded-lg border border-amber-200">
-            <label class="text-[10px] sm:text-[11px] text-amber-900 font-bold">Breakfast Allocation:</label>
+            <label class="text-[10px] sm:text-[11px] text-amber-900 font-bold">Alokasi Kamar (Rp):</label>
             <input type="number" id="cfgRateAlloc" value="100000" step="1000" oninput="updateRateSettings()" class="w-20 sm:w-24 bg-white border border-amber-300 rounded-md px-1.5 py-0.5 text-amber-900 font-black font-mono text-right focus:outline-none focus:border-amber-600 text-xs shadow-inner">
           </div>
 
           <span class="text-slate-300">•</span>
           
           <div class="flex items-center space-x-1">
-            <label class="text-[10px] sm:text-[11px] text-slate-600 font-medium">Cost:</label>
+            <label class="text-[10px] sm:text-[11px] text-slate-600 font-medium">Biaya Bahan (Cost):</label>
             <input type="number" id="cfgRateCost" value="42000" step="500" oninput="updateRateSettings()" class="w-16 sm:w-20 bg-white border border-slate-300 rounded-lg px-1.5 py-0.5 text-brand-700 font-bold font-mono text-right focus:outline-none focus:border-brand-600 text-xs shadow-inner">
           </div>
         </div>
@@ -190,10 +186,10 @@
     </div>
   </div>
 
-  <!-- MAIN CONTENT CONTAINER -->
+  <!-- KONTEN UTAMA -->
   <main class="max-w-[1850px] mx-auto px-3.5 sm:px-6 py-3.5 sm:py-5 flex-1 w-full space-y-4">
 
-    <!-- TAB 1: DAILY RECONCILIATION TABLE & MOBILE CARD VIEW -->
+    <!-- TAB 1: TABEL HARIAN & KARTU HP -->
     <div id="tabContent-daily" class="space-y-3.5">
       
       <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -203,12 +199,12 @@
           </div>
           <div>
             <div class="flex items-center space-x-1.5">
-              <h2 class="text-xs font-black text-slate-800 uppercase tracking-wider">PHB Daily Breakfast Sheet</h2>
-              <span class="text-[9.5px] font-bold bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">D-1 DRR</span>
+              <h2 class="text-xs font-black text-slate-800 uppercase tracking-wider">Lembar Audit Sarapan Harian</h2>
+              <span class="text-[9.5px] font-bold bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">Dasar DRR D-1</span>
             </div>
             <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">
-              Entri: <span id="filledCount" class="font-black text-emerald-600 font-mono">0</span> / <span id="totalDaysCount" class="font-bold text-slate-700 font-mono">30</span> hari | 
-              Over-Pax: <span id="leakageDetectedCount" class="font-black text-rose-600 font-mono">0 Kasus</span>
+              Terisi: <span id="filledCount" class="font-black text-emerald-600 font-mono">0</span> / <span id="totalDaysCount" class="font-bold text-slate-700 font-mono">30</span> hari | 
+              Selisih Lebih (Over-Pax): <span id="leakageDetectedCount" class="font-black text-rose-600 font-mono">0 Kasus</span>
             </p>
           </div>
         </div>
@@ -224,62 +220,62 @@
         </div>
       </div>
 
-      <!-- 1. MOBILE CARD VIEW CONTAINER -->
+      <!-- TAMPILAN KARTU UNTUK MOBILE -->
       <div id="mobileCardsContainer" class="lg:hidden space-y-3"></div>
 
-      <!-- 2. DESKTOP / TABLET MASTER TABLE VIEW -->
+      <!-- TAMPILAN TABEL LEBAR (DESKTOP / TABLET) -->
       <div id="desktopTableContainer" class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-x-auto hidden lg:block">
         <table class="w-full text-[11px] border-collapse" id="reconcileTable">
           <thead>
             <tr class="bg-slate-100 border-b border-slate-200 text-[10px] uppercase font-extrabold tracking-wider text-center select-none">
-              <th colspan="2" class="py-2.5 px-2 border-r border-slate-200 text-slate-600 bg-slate-100">AUTO CALENDAR</th>
-              <th colspan="5" class="py-2.5 px-2 border-r border-slate-200 text-brand-700 bg-blue-50/70">D-1 DRR (NIGHT AUDIT)</th>
-              <th colspan="3" class="py-2.5 px-2 border-r border-slate-200 text-indigo-700 bg-indigo-50/70">SYSTEM ENTITLEMENT / PMS</th>
-              <th colspan="4" class="py-2.5 px-2 border-r border-slate-200 text-amber-800 bg-amber-50/80">RESTAURANT ACTUAL COUNT</th>
-              <th colspan="4" class="py-2.5 px-2 border-r border-slate-200 text-rose-700 bg-rose-50/80">AUDIT VARIANCE &amp; DISCREPANCY</th>
-              <th colspan="4" class="py-2.5 px-2 border-r border-slate-200 text-emerald-800 bg-emerald-50/70">FINANCIAL &amp; COST CONTROL</th>
-              <th colspan="4" class="py-2.5 px-2 text-slate-600 bg-slate-100">AUDIT, CASHIER &amp; ACTION</th>
+              <th colspan="2" class="py-2.5 px-2 border-r border-slate-200 text-slate-600 bg-slate-100">KALENDER</th>
+              <th colspan="5" class="py-2.5 px-2 border-r border-slate-200 text-brand-700 bg-blue-50/70">DRR D-1 (NIGHT AUDIT SEMALAM)</th>
+              <th colspan="3" class="py-2.5 px-2 border-r border-slate-200 text-indigo-700 bg-indigo-50/70">JATAH SAH SISTEM / PMS</th>
+              <th colspan="4" class="py-2.5 px-2 border-r border-slate-200 text-amber-800 bg-amber-50/80">REALISASI FISIK RESTORAN</th>
+              <th colspan="4" class="py-2.5 px-2 border-r border-slate-200 text-rose-700 bg-rose-50/80">AUDIT SELISIH &amp; KEBOCORAN</th>
+              <th colspan="4" class="py-2.5 px-2 border-r border-slate-200 text-emerald-800 bg-emerald-50/70">KEUANGAN &amp; BIAYA DAPUR</th>
+              <th colspan="4" class="py-2.5 px-2 text-slate-600 bg-slate-100">VERIFIKASI &amp; AKSI</th>
             </tr>
             <tr class="bg-[#0076b5] text-white font-extrabold border-b border-brand-800 text-center select-none text-[10.5px]">
-              <th class="py-2.5 px-2 border-r border-brand-700 w-24">Date (A)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 w-20">Day (B)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 w-24">Tanggal (A)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 w-20">Hari (B)</th>
               
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Total Kamar Terisi (DRR)">Occ Rms (C)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Kamar Tanpa Breakfast">RO Rms (D)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Kamar Complimentary + House Use">Comp + HU Rms</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Pax Kamar Complimentary + House Use">Comp + HU Pax</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/80 font-black" title="Semua Tamu yang Tidur di Kamar Hotel">In-House Guests (E)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Total Seluruh Kamar Terisi">Occ Rms (C)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Kamar Tanpa Sarapan">RO Rms (D)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Kamar Gratis / Dinas">Comp + HU Rms</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/60" title="Jumlah Tamu Kamar Gratis / Dinas">Comp + HU Pax</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-brand-700/80 font-black" title="Semua Tamu yang Tidur di Hotel">Tamu In-House (E)</th>
 
-              <th class="py-2.5 px-2 border-r border-brand-700" title="Jatah Sarapan Kamar Berbayar">PMS Incl (F)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700" title="Jatah Sarapan Tamu Comp/VIP/Voucher">Comp/VIP (G)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-amber-500/30 text-amber-100 font-black" title="Total Jatah Sah Masuk Resto = F + G">Entitled (H)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700" title="Jatah Sarapan Kamar Bayar">PMS Incl (F)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700" title="Jatah Sarapan Kamar Gratis / Voucher GM">Comp/VIP (G)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-amber-500/30 text-amber-100 font-black" title="Total Kuota Sah = F + G">Entitled (H)</th>
 
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-amber-500/40 text-amber-50 font-black" title="Tamu Kamar yang Riil Duduk Makan (Checklist Pintu)">In-House Seated (I)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700" title="Tamu Dewasa Beli Tambahan/Walk-in">Extra Pax (J)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700" title="Anak-anak Beli Tambahan 50%">Kids (K)</th>
-              <th class="py-2.5 px-2 border-r border-brand-800 text-white font-black" title="Total Fisik Piring Keluar = I + J + K">Served (L)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-amber-500/40 text-amber-50 font-black" title="Tamu Duduk Riil dari Kamar & Voucher">In-House Seated (I)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700" title="Tiket Kasir Dewasa Tambahan">Extra Pax (J)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700" title="Tiket Kasir Anak-Anak">Kids (K)</th>
+              <th class="py-2.5 px-2 border-r border-brand-800 text-white font-black" title="Total Piring Keluar = I + J + K">Served (L)</th>
 
-              <th class="py-2.5 px-2 border-r border-brand-700" title="Selisih Tamu Duduk vs Jatah = I - H">Variance (M)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 text-blue-100" title="Tamu Berhak Sarapan yang Tidak Datang">No-Show (N)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-rose-600 text-white font-black" title="Tamu Masuk Tanpa Jatah / Bocor">Leakage (O)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 text-amber-200" title="Persentase Kehadiran = I / H">Turnout (P)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700" title="Selisih Duduk vs Jatah = I - H">Selisih / Var (M)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 text-blue-100" title="Tamu Berhak yang Tidak Sarapan">No-Show (N)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-rose-600 text-white font-black" title="Tamu Masuk Melebihi Kuota (Bocor)">Leakage (O)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 text-amber-200" title="Rasio Kehadiran = I / H">Turnout (P)</th>
 
-              <th class="py-2.5 px-2 border-r border-brand-700 bg-amber-600/70 text-amber-100 font-bold" title="Nilai Alokasi Sarapan Kamar per Pax">Breakfast Allocation (Rp)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 text-emerald-200" title="Pendapatan Kasir POS Sarapan">Walk-in Rev (Q)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 text-rose-200 font-bold" title="Potensi Kerugian = Leakage * Breakfast Allocation">Leak Loss (R)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 text-slate-100" title="Estimasi Biaya Makanan Buffet Dapur">Food Cost (S)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 bg-amber-600/70 text-amber-100 font-bold" title="Alokasi Nilai Sarapan Kamar">Alokasi Sarapan (Rp)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 text-emerald-200" title="Pendapatan Kasir Restoran">Walk-in Rev (Q)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 text-rose-200 font-bold" title="Potensi Kerugian = Leakage * Alokasi">Leak Loss (R)</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 text-slate-100" title="Estimasi Biaya Bahan Makanan">Biaya Dapur (S)</th>
 
-              <th class="py-2.5 px-2 border-r border-brand-700 w-36 text-left">Remarks / Root Cause (T)</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 w-24 text-center bg-blue-700/50">Cashier By</th>
-              <th class="py-2.5 px-2 border-r border-brand-700 w-24">Supervisor (U)</th>
-              <th class="py-2.5 px-2 w-14 no-print">Action</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 w-36 text-left">Catatan / Kamar Over-Pax</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 w-24 text-center bg-blue-700/50">Kasir POS</th>
+              <th class="py-2.5 px-2 border-r border-brand-700 w-24">Status Audit</th>
+              <th class="py-2.5 px-2 w-20 no-print">Aksi</th>
             </tr>
           </thead>
           <tbody id="tableBody" class="divide-y divide-slate-200 font-mono-num text-[11px] text-slate-700"></tbody>
           <tfoot class="bg-slate-900 border-t-2 border-brand-600 font-bold font-mono-num text-white shadow-lg">
             <tr id="rowTotalMTD" class="border-b border-slate-800 bg-slate-900">
               <td class="py-2.5 px-2 text-center text-amber-400 font-sans font-black">TOTAL MTD</td>
-              <td id="totDaysLabel" class="py-2.5 px-2 text-center text-slate-300 font-sans">0 Days</td>
+              <td id="totDaysLabel" class="py-2.5 px-2 text-center text-slate-300 font-sans">0 Hari</td>
               <td id="totOcc" class="py-2.5 px-2 text-right text-sky-300">0</td>
               <td id="totRO" class="py-2.5 px-2 text-right text-sky-300">0</td>
               <td id="totCompRms" class="py-2.5 px-2 text-right text-sky-300">0</td>
@@ -300,14 +296,14 @@
               <td id="totRev" class="py-2.5 px-2 text-right text-emerald-400 font-black">0</td>
               <td id="totLoss" class="py-2.5 px-2 text-right text-rose-400 font-black">0</td>
               <td id="totCost" class="py-2.5 px-2 text-right text-slate-300">0</td>
-              <td class="py-2.5 px-2 text-slate-300 font-sans text-xs">Closed Reconciliation</td>
-              <td class="py-2.5 px-2 text-center text-slate-300 font-sans text-xs">POS Cashier</td>
-              <td class="py-2.5 px-2 text-center text-slate-300 font-sans text-xs">FBM Audit</td>
+              <td class="py-2.5 px-2 text-slate-300 font-sans text-xs">Rekonsiliasi Final</td>
+              <td class="py-2.5 px-2 text-center text-slate-300 font-sans text-xs">Kasir Restoran</td>
+              <td class="py-2.5 px-2 text-center text-slate-300 font-sans text-xs">Audit FBM</td>
               <td class="py-2.5 px-2 no-print"></td>
             </tr>
             <tr id="rowDailyAverage" class="bg-slate-950 text-slate-300 text-[10.5px]">
-              <td class="py-2 px-2 text-center text-sky-400 font-sans font-bold">DAILY AVG</td>
-              <td class="py-2 px-2 text-center text-slate-400 font-sans">Per Day</td>
+              <td class="py-2 px-2 text-center text-sky-400 font-sans font-bold">RATA-RATA</td>
+              <td class="py-2 px-2 text-center text-slate-400 font-sans">Per Hari</td>
               <td id="avgOcc" class="py-2 px-2 text-right text-sky-300">0.0</td>
               <td id="avgRO" class="py-2 px-2 text-right text-sky-300">0.0</td>
               <td id="avgCompRms" class="py-2 px-2 text-right text-sky-300">0.0</td>
@@ -328,7 +324,7 @@
               <td id="avgRev" class="py-2 px-2 text-right text-emerald-400">0</td>
               <td id="avgLoss" class="py-2 px-2 text-right text-rose-400">0</td>
               <td id="avgCost" class="py-2 px-2 text-right text-slate-300">0</td>
-              <td class="py-2.5 px-2 text-slate-400 font-sans text-xs">Kitchen Production Baseline</td>
+              <td class="py-2.5 px-2 text-slate-400 font-sans text-xs">Pedoman Dapur</td>
               <td class="py-2.5 px-2 text-center text-slate-500 font-sans text-xs">-</td>
               <td class="py-2.5 px-2 text-center text-slate-500 font-sans text-xs">-</td>
               <td class="py-2.5 px-2 no-print"></td>
@@ -338,38 +334,38 @@
       </div>
     </div>
 
-    <!-- TAB 2: EXECUTIVE SUMMARY & STRATEGIC DASHBOARD -->
+    <!-- TAB 2: RINGKASAN EKSEKUTIF & DASHBOARD -->
     <div id="tabContent-dashboard" class="hidden space-y-4">
       <div class="grid grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Total Covers</p>
+          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Total Piring (Served)</p>
           <h3 id="cardTotalServed" class="text-xl sm:text-2xl font-black font-mono-num text-brand-600 mt-0.5">0</h3>
-          <p class="text-[9.5px] text-slate-400 mt-0.5">Physical covers</p>
+          <p class="text-[9.5px] text-slate-400 mt-0.5">Porsi fisik keluar</p>
         </div>
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Avg Turnout</p>
+          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Rata-rata Turnout</p>
           <h3 id="cardTurnoutRatio" class="text-xl sm:text-2xl font-black font-mono-num text-amber-600 mt-0.5">0.0%</h3>
-          <p class="text-[9.5px] text-slate-400 mt-0.5">Show-up rate</p>
+          <p class="text-[9.5px] text-slate-400 mt-0.5">Rasio kehadiran</p>
         </div>
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Walk-in Rev</p>
+          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Pendapatan Kasir</p>
           <h3 id="cardExtraRevenue" class="text-lg sm:text-xl font-black font-mono-num text-emerald-600 mt-0.5">0</h3>
-          <p class="text-[9.5px] text-slate-400 mt-0.5">Direct POS bill</p>
+          <p class="text-[9.5px] text-slate-400 mt-0.5">Tiket tambahan POS</p>
         </div>
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">No-Show Pax</p>
+          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Tamu Tidak Datang</p>
           <h3 id="cardTotalNoShow" class="text-xl sm:text-2xl font-black font-mono-num text-slate-700 mt-0.5">0</h3>
-          <p class="text-[9.5px] text-slate-400 mt-0.5">Tamu absent</p>
+          <p class="text-[9.5px] text-slate-400 mt-0.5">No-Show resmi</p>
         </div>
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Over-Pax</p>
+          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Selisih Lebih (Bocor)</p>
           <h3 id="cardTotalLeakage" class="text-xl sm:text-2xl font-black font-mono-num text-rose-600 mt-0.5">0</h3>
-          <p class="text-[9.5px] text-slate-400 mt-0.5">Unbilled leakage</p>
+          <p class="text-[9.5px] text-slate-400 mt-0.5">Over-pax tak bertiket</p>
         </div>
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm col-span-2 sm:col-span-1">
-          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Potential Loss</p>
+          <p class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Potensi Kerugian</p>
           <h3 id="cardLossExposure" class="text-lg sm:text-xl font-black font-mono-num text-rose-600 mt-0.5">0</h3>
-          <p class="text-[9.5px] text-slate-400 mt-0.5">Leakage × Alloc</p>
+          <p class="text-[9.5px] text-slate-400 mt-0.5">Leakage × Alokasi</p>
         </div>
       </div>
 
@@ -377,7 +373,7 @@
         <div class="lg:col-span-2 bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <div>
-              <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">Daily Trend: Entitled vs Served vs Leakage</h3>
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">Tren Harian: Jatah Sah vs Tamu Riil vs Kebocoran</h3>
             </div>
             <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-[10px] font-bold text-slate-600 font-mono">Pax</span>
           </div>
@@ -387,7 +383,7 @@
         </div>
 
         <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2">Diners Segment Breakdown</h3>
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2">Komposisi Tamu Sarapan</h3>
           <div class="h-44 sm:h-52 relative flex items-center justify-center">
             <canvas id="compositionChart"></canvas>
           </div>
@@ -397,11 +393,11 @@
               <span id="pieInhouseVal" class="font-mono text-slate-800 font-extrabold">0%</span>
             </div>
             <div class="p-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span class="text-emerald-700 font-bold block">Walk-In</span>
+              <span class="text-emerald-700 font-bold block">Dewasa Kasir</span>
               <span id="pieAdultVal" class="font-mono text-slate-800 font-extrabold">0%</span>
             </div>
             <div class="p-1.5 rounded-xl bg-amber-50 border border-amber-200">
-              <span class="text-amber-700 font-bold block">Kids</span>
+              <span class="text-amber-700 font-bold block">Anak-Anak</span>
               <span id="pieKidsVal" class="font-mono text-slate-800 font-extrabold">0%</span>
             </div>
           </div>
@@ -410,8 +406,8 @@
     </div>
   </main>
 
-  <!-- FLOATING BOTTOM ACTION BAR FOR MOBILE -->
-  <div class="fixed bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-xl flex items-center justify-between gap-2.5 z-40 lg:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+  <!-- BILAH AKSI BAWAH (MOBILE) -->
+  <div class="fixed bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-xl flex items-center justify-between gap-2.5 z-40 lg:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))] no-print">
     <button onclick="openGuideModal()" class="flex-1 py-3 px-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs flex items-center justify-center space-x-1.5 active:scale-95 transition">
       <i class="fa-solid fa-book-open text-amber-700 text-sm"></i>
       <span>Panduan SOP</span>
@@ -422,8 +418,8 @@
     </button>
   </div>
 
-  <!-- MODAL 1: POST-BREAKFAST ENTRY FORM -->
-  <div id="inputModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <!-- MODAL 1: FORMULIR ENTRI REKONSILIASI -->
+  <div id="inputModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
     <div class="bg-white border-t sm:border border-slate-200 rounded-t-3xl sm:rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh] pb-[env(safe-area-inset-bottom,0px)]">
       
       <div class="px-4 sm:px-6 py-3.5 bg-gradient-to-r from-[#0068a3] to-[#0076b5] text-white flex items-center justify-between shrink-0">
@@ -432,13 +428,14 @@
             <i class="fa-solid fa-clipboard-check text-sm"></i>
           </div>
           <div>
-            <h3 class="text-xs sm:text-sm font-extrabold text-white">Post-Breakfast Reconciliation</h3>
-            <p class="text-[10px] text-blue-100">D-1 Night Audit DRR vs Actual Resto</p>
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">Formulir Rekonsiliasi Sarapan</h3>
+            <p class="text-[10px] text-blue-100">Uji Silang DRR D-1 Semalam vs Realisasi Restoran</p>
           </div>
         </div>
         <div class="flex items-center space-x-2">
-          <button onclick="openGuideModal()" class="px-2 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-[10.5px] flex items-center gap-1 shadow-sm">
-            <i class="fa-solid fa-circle-info"></i> Petunjuk
+          <!-- FITUR 1: TOMBOL KIRIM WA ALERT -->
+          <button id="btnSendWA" onclick="sendWhatsAppLeakageAlert()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-black text-[10.5px] items-center gap-1 shadow-sm active:scale-95 transition">
+            <i class="fa-brands fa-whatsapp text-xs"></i> Lapor FO
           </button>
           <button onclick="closeInputModal()" class="text-white/80 hover:text-white p-1.5">
             <i class="fa-solid fa-xmark text-lg"></i>
@@ -450,8 +447,8 @@
         
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Tanggal Operasional:</label>
-            <span id="modalDateLabel" class="text-xs text-brand-700 font-black">Loading...</span>
+            <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Tanggal Operasional Restoran:</label>
+            <span id="modalDateLabel" class="text-xs text-brand-700 font-black">Memuat...</span>
           </div>
           <select id="modalDaySelect" onchange="loadDayDataToModal(this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 font-bold focus:outline-none focus:border-brand-600 shadow-sm">
           </select>
@@ -461,36 +458,36 @@
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center space-x-1.5 text-brand-700 font-black text-xs">
               <i class="fa-solid fa-hotel"></i>
-              <span>1. D-1 DRR (NIGHT AUDIT)</span>
+              <span>1. DRR D-1 (LAPORAN NIGHT AUDIT SEMALAM)</span>
             </div>
-            <span class="text-[9.5px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full">FO / DRR</span>
+            <span class="text-[9.5px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full">Front Office</span>
           </div>
           
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             <div>
               <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Occ Rms (C) *</label>
               <input type="number" id="inpOcc" min="0" placeholder="0" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-slate-800 font-mono text-center focus:border-brand-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-slate-400 mt-0.5">Kamar isi</p>
+              <p class="text-[9px] text-slate-400 mt-0.5">Semua kamar isi</p>
             </div>
             <div>
               <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">RO Rms (D) *</label>
               <input type="number" id="inpRO" min="0" placeholder="0" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-slate-800 font-mono text-center focus:border-brand-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-slate-400 mt-0.5">Room Only</p>
+              <p class="text-[9px] text-slate-400 mt-0.5">Kamar Room Only</p>
             </div>
             <div>
               <label class="block text-[10.5px] font-bold text-brand-700 mb-0.5">Comp Rms *</label>
               <input type="number" id="inpCompRms" min="0" placeholder="0" class="w-full bg-white border border-brand-300 rounded-xl px-2.5 py-2 text-brand-800 font-bold font-mono text-center focus:border-brand-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-brand-600 mt-0.5">Kamar Comp</p>
+              <p class="text-[9px] text-brand-600 mt-0.5">Kamar Gratis</p>
             </div>
             <div>
               <label class="block text-[10.5px] font-bold text-brand-700 mb-0.5">Comp Pax *</label>
               <input type="number" id="inpCompPax" min="0" placeholder="0" class="w-full bg-white border border-brand-300 rounded-xl px-2.5 py-2 text-brand-800 font-bold font-mono text-center focus:border-brand-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-brand-600 mt-0.5">Tamu Comp</p>
+              <p class="text-[9px] text-brand-600 mt-0.5">Tamu Gratis</p>
             </div>
             <div class="col-span-2 sm:col-span-1">
               <label class="block text-[10.5px] font-bold text-slate-700 mb-0.5">In-House Guests *</label>
               <input type="number" id="inpInh" min="0" placeholder="0" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-slate-900 font-bold font-mono text-center focus:border-brand-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-amber-700 font-semibold mt-0.5">Semua orang inap</p>
+              <p class="text-[9px] text-amber-700 font-semibold mt-0.5">Total orang tidur</p>
             </div>
           </div>
         </div>
@@ -499,21 +496,21 @@
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center space-x-1.5 text-indigo-700 font-black text-xs">
               <i class="fa-solid fa-ticket"></i>
-              <span>2. PMS SYSTEM ENTITLEMENT</span>
+              <span>2. JATAH SAH SISTEM PMS (ENTITLEMENT)</span>
             </div>
-            <span class="text-[9.5px] bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full">Jatah Sah</span>
+            <span class="text-[9.5px] bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full">Batas Resmi</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">PMS Rate Inclusive Pax (F) *</label>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">PMS Termasuk Sarapan (F) *</label>
               <input type="number" id="inpPMS" min="0" placeholder="0" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-mono focus:border-indigo-600 shadow-sm" oninput="recalcModalPreview()">
               <p class="text-[9px] text-slate-400 mt-0.5">Paket kamar bayar include sarapan</p>
             </div>
             <div>
-              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Comp &amp; VIP Pax (G) *</label>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Comp &amp; Voucher VIP GM (G) *</label>
               <input type="number" id="inpComp" min="0" placeholder="0" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-mono focus:border-indigo-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-slate-400 mt-0.5">Voucher GM / jatah complimentary</p>
+              <p class="text-[9px] text-slate-400 mt-0.5">Jatah kamar Comp / Voucher resmi</p>
             </div>
           </div>
         </div>
@@ -522,68 +519,92 @@
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center space-x-1.5 text-amber-700 font-black text-xs">
               <i class="fa-solid fa-utensils"></i>
-              <span>3. RESTO COUNT &amp; ALLOCATION</span>
+              <span>3. REALISASI RESTORAN &amp; ALOKASI SARAPAN</span>
             </div>
             <span class="text-[9.5px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">Greeter &amp; Kasir</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div>
-              <label class="block text-[10.5px] font-extrabold text-amber-800 mb-0.5">In-House Seated (I) *</label>
+              <label class="block text-[10.5px] font-extrabold text-amber-800 mb-0.5">Tamu Duduk Riil (I) *</label>
               <input type="number" id="inpSeated" min="0" placeholder="0" class="w-full bg-white border border-amber-300 rounded-xl px-2.5 py-2 text-amber-900 font-black font-mono text-center focus:border-amber-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-amber-800 mt-0.5">Duduk makan riil</p>
+              <p class="text-[9px] text-amber-800 mt-0.5">Kamar &amp; Voucher Resmi</p>
             </div>
             <div>
-              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Extra Adult (J)</label>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Dewasa Bayar POS (J)</label>
               <input type="number" id="inpWalkin" min="0" placeholder="0" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-slate-800 font-mono text-center focus:border-amber-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-slate-400 mt-0.5">Bayar kasir dewasa</p>
+              <p class="text-[9px] text-slate-400 mt-0.5">Tiket kasir dewasa</p>
             </div>
             <div>
-              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Kids Pax (K)</label>
+              <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Anak Bayar POS (K)</label>
               <input type="number" id="inpKids" min="0" placeholder="0" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-slate-800 font-mono text-center focus:border-amber-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-slate-400 mt-0.5">Bayar kasir anak</p>
+              <p class="text-[9px] text-slate-400 mt-0.5">Tiket kasir anak</p>
             </div>
             <div>
-              <label class="block text-[10.5px] font-black text-amber-800 mb-0.5">Bkf Allocation *</label>
+              <label class="block text-[10.5px] font-black text-amber-800 mb-0.5">Alokasi Sarapan *</label>
               <input type="number" id="inpAlloc" min="0" step="1000" placeholder="100000" class="w-full bg-white border border-amber-400 rounded-xl px-2.5 py-2 text-amber-900 font-bold font-mono text-center focus:border-amber-600 shadow-sm" oninput="recalcModalPreview()">
-              <p class="text-[9px] text-amber-800 mt-0.5">Rate kamar/pax</p>
+              <p class="text-[9px] text-amber-800 mt-0.5">Nilai alokasi/pax</p>
             </div>
           </div>
         </div>
 
+        <!-- FITUR 2: RINCIAN NOMOR KAMAR OVER-PAX -->
+        <div class="bg-rose-50/70 p-3 rounded-2xl border border-rose-200">
+          <label class="block text-[10.5px] font-bold text-rose-900 mb-1">
+            <i class="fa-solid fa-door-closed mr-1 text-rose-600"></i>Rincian Nomor Kamar Bermasalah / Over-Pax (Fitur 2):
+          </label>
+          <input type="text" id="inpLeakRooms" placeholder="Contoh: R. 312 (+2 orang), R. 504 (Kamar RO turun makan)" class="w-full bg-white border border-rose-300 rounded-xl px-3 py-2 text-slate-800 font-semibold focus:border-rose-600 shadow-sm text-xs">
+          <p class="text-[9px] text-rose-600 mt-1">Dicatat otomatis untuk pelaporan penagihan ke Front Office atau Night Audit.</p>
+        </div>
+
         <div class="p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[9.5px] font-black text-slate-500 uppercase tracking-wider">Preview Audit Otomatis</span>
-            <span id="previewAlertBadge" class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">Status Normal</span>
+            <span class="text-[9.5px] font-black text-slate-500 uppercase tracking-wider">Hasil Audit Langsung</span>
+            <span id="previewAlertBadge" class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">Status Seimbang</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
             <div class="p-2 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <span class="text-[9.5px] text-slate-500 block font-bold">Entitled (H)</span>
+              <span class="text-[9.5px] text-slate-500 block font-bold">Total Kuota (H)</span>
               <span id="prevEntitled" class="font-mono font-black text-amber-600 text-sm">0</span>
             </div>
             <div class="p-2 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <span class="text-[9.5px] text-slate-500 block font-bold">Total Served (L)</span>
+              <span class="text-[9.5px] text-slate-500 block font-bold">Total Piring (L)</span>
               <span id="prevServed" class="font-mono font-black text-brand-600 text-sm">0</span>
             </div>
             <div class="p-2 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <span class="text-[9.5px] text-slate-500 block font-bold">Variance (M)</span>
+              <span class="text-[9.5px] text-slate-500 block font-bold">Selisih (M)</span>
               <span id="prevVar" class="font-mono font-black text-slate-700 text-sm">0</span>
             </div>
             <div class="p-2 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <span class="text-[9.5px] text-rose-600 font-extrabold block">Leakage Loss (Rp)</span>
+              <span class="text-[9.5px] text-rose-600 font-extrabold block">Kerugian Kebocoran</span>
               <span id="prevLeakage" class="font-mono font-black text-rose-600 text-sm">0</span>
             </div>
           </div>
         </div>
 
+        <!-- FITUR 4: STATUS VERIFIKASI BERJENJANG -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <label class="block text-[10.5px] font-bold text-slate-700 mb-1.5"><i class="fa-solid fa-shield-halved mr-1 text-brand-600"></i>Alur Persetujuan &amp; Kunci Audit (Fitur 4):</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center space-x-2 bg-white p-2 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="checkbox" id="chkSpvVerified" class="w-4 h-4 text-brand-600 rounded">
+              <span class="font-bold text-slate-700">Diverifikasi Supervisor Restoran</span>
+            </label>
+            <label class="flex items-center space-x-2 bg-white p-2 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="checkbox" id="chkAuditLocked" class="w-4 h-4 text-purple-600 rounded">
+              <span class="font-bold text-purple-900">Dikunci Night/Income Audit</span>
+            </label>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Remarks / Keterangan</label>
+            <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5">Catatan Umum</label>
             <input type="text" id="inpRemarks" placeholder="Misal: Tamu flight subuh" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 shadow-sm">
           </div>
           <div>
-            <label class="block text-[10.5px] font-bold text-brand-700 mb-0.5"><i class="fa-solid fa-cash-register mr-1"></i>Kasir POS Resto</label>
-            <input type="text" id="inpCashier" placeholder="Nama Kasir" class="w-full bg-white border border-brand-300 rounded-xl px-3 py-2 text-slate-800 font-semibold shadow-sm">
+            <label class="block text-[10.5px] font-bold text-brand-700 mb-0.5"><i class="fa-solid fa-cash-register mr-1"></i>Kasir POS Restoran</label>
+            <input type="text" id="inpCashier" placeholder="Nama Kasir Bertugas" class="w-full bg-white border border-brand-300 rounded-xl px-3 py-2 text-slate-800 font-semibold shadow-sm">
           </div>
           <div>
             <label class="block text-[10.5px] font-bold text-slate-600 mb-0.5"><i class="fa-solid fa-user-check mr-1"></i>Supervisor On Duty</label>
@@ -600,7 +621,7 @@
           <button onclick="closeInputModal()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
             Batal
           </button>
-          <button onclick="saveModalData()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs shadow-md active:scale-95 transition">
+          <button id="btnSaveData" onclick="saveModalData()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs shadow-md active:scale-95 transition">
             Simpan Data
           </button>
         </div>
@@ -608,220 +629,142 @@
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- MODAL 2: PANDUAN KOLOM LENGKAP 5 KELOMPOK AUDIT                           -->
-  <!-- ========================================================================= -->
-  <div id="guideModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <!-- MODAL 3: FITUR 3 - KALKULATOR KEBUTUHAN DAPUR -->
+  <div id="kitchenModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div class="bg-white border-t sm:border border-slate-200 rounded-t-3xl sm:rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col pb-[env(safe-area-inset-bottom,0px)]">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-kitchen-set text-lg"></i>
+          <h3 class="text-sm font-extrabold">Kalkulator Estimasi Masak Dapur (Chef Forecast)</h3>
+        </div>
+        <button onclick="closeKitchenModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-5 space-y-3.5 text-xs">
+        <p class="text-slate-600 leading-relaxed">
+          Menghitung target porsi buffet sarapan besok pagi berdasarkan rata-rata rasio kehadiran (<em>Turnout</em>) aktual bulan ini agar hidangan prasmanan tidak kurang dan tidak berlebih.
+        </p>
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Estimasi Kamar Terisi Besok:</label>
+            <input type="number" id="fcOccRooms" value="120" class="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-center" oninput="calculateKitchenForecast()">
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Rata-rata Turnout MTD:</label>
+            <input type="text" id="fcTurnoutRate" value="91.5%" readonly class="w-full bg-slate-200 border border-slate-300 rounded-xl p-2 font-mono font-bold text-center text-slate-700">
+          </div>
+        </div>
+        <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-emerald-950 space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <span>Estimasi Kuota Sarapan Sah (2 Pax/Kamar):</span>
+            <span id="fcEstEntitled" class="font-bold font-mono">240 Pax</span>
+          </div>
+          <div class="flex justify-between items-center text-xs">
+            <span>Target Tamu Hadir (Sesuai Turnout):</span>
+            <span id="fcTargetDiners" class="font-bold font-mono text-emerald-700">220 Pax</span>
+          </div>
+          <div class="flex justify-between items-center text-xs border-t border-emerald-200 pt-1.5">
+            <span class="font-extrabold">Rekomendasi Porsi Masak Buffet (+5% Cadangan):</span>
+            <span id="fcBufferCook" class="font-black font-mono text-sm text-emerald-800">231 Porsi</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button onclick="closeKitchenModal()" class="px-4 py-2 bg-slate-800 text-white rounded-xl font-bold text-xs">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PANDUAN SOP LENGKAP -->
+  <div id="guideModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
     <div class="bg-white border-t sm:border border-slate-200 rounded-t-3xl sm:rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh] pb-[env(safe-area-inset-bottom,0px)]">
-      
       <div class="px-4 sm:px-6 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center space-x-2.5">
           <div class="w-8 h-8 rounded-xl bg-white/20 text-white flex items-center justify-center text-base">
             <i class="fa-solid fa-book-bookmark"></i>
           </div>
           <div>
-            <h3 class="text-xs sm:text-sm font-extrabold text-white">Panduan Lengkap Audit &amp; Rekonsiliasi Sarapan</h3>
-            <p class="text-[10px] text-amber-100">Standar Operasional (SOP) Platinum Hotel &amp; Convention Hall</p>
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">Panduan Lengkap Standar Audit Sarapan</h3>
+            <p class="text-[10px] text-amber-100">Standar Operasional Prosedur (SOP) Platinum Hotel &amp; Convention Hall</p>
           </div>
         </div>
         <button onclick="closeGuideModal()" class="text-white/80 hover:text-white p-1.5">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
-
-      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700 leading-relaxed">
-        
-        <!-- KELOMPOK 1 -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-3.5 text-xs text-slate-700 leading-relaxed">
         <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200">
-          <h4 class="font-extrabold text-brand-800 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
+          <h4 class="font-extrabold text-brand-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
             <i class="fa-solid fa-file-invoice"></i> KELOMPOK 1: DATA DRR D-1 (LAPORAN NIGHT AUDIT SEMALAM)
           </h4>
-          <p class="text-[11px] text-slate-500 mb-2 italic">Data disalin langsung dari laporan Daily Room Report (DRR) penutupan malam sebelumnya (D-1):</p>
-          <ul class="space-y-2 text-slate-700 text-[11px] sm:text-xs">
-            <li>
-              <strong class="text-slate-900">1. Occ Rms (C) – Occupied Rooms:</strong>
-              <div class="pl-2 border-l-2 border-brand-400 mt-0.5">
-                Total seluruh kamar hotel yang terisi dan ada tamunya malam tadi. Mencakup semua kamar berbayar (<em>paid rooms</em>), kamar Room Only (RO), kamar Complimentary (OC/Comp), dan kamar House Use (HU). Angka ini mengunci total kapasitas kamar aktif.
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">2. RO Rms (D) – Room Only Rooms:</strong>
-              <div class="pl-2 border-l-2 border-brand-400 mt-0.5">
-                Jumlah kamar yang dipesan dengan tarif kamar saja tanpa paket sarapan. Tamu dari kamar ini <strong>tidak berhak</strong> mendapatkan sarapan gratis. Jika datang ke restoran, greeter wajib mengarahkan mereka untuk membeli tiket sarapan di kasir POS.
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">3. Comp + HU Rms – Complimentary &amp; House Use Rooms:</strong>
-              <div class="pl-2 border-l-2 border-brand-400 mt-0.5">
-                Jumlah kamar yang diberikan cuma-cuma (<em>Complimentary / Officer Check</em>) serta kamar dinas internal manajemen/karyawan (<em>House Use</em>).
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">4. Comp + HU Pax – Complimentary &amp; House Use Pax:</strong>
-              <div class="pl-2 border-l-2 border-brand-400 mt-0.5">
-                Jumlah fisik orang/tamu yang menginap di dalam kamar Comp dan House Use tersebut.
-              </div>
-            </li>
+          <p class="text-[11px] text-slate-600 mb-1">Disalin langsung dari lembar DRR penutupan malam sebelumnya (D-1):</p>
+          <ul class="space-y-1.5 text-slate-700 text-[11px] sm:text-xs">
+            <li><strong>Occ Rms (C):</strong> Total seluruh kamar terisi malam tadi (kamar Paid, RO, Comp, dan House Use).</li>
+            <li><strong>RO Rms (D):</strong> Kamar Room Only. <strong>Tidak berhak sarapan gratis</strong>. Tamu wajib membeli tiket sarapan di kasir POS restoran.</li>
+            <li><strong>Comp + HU Rms &amp; Pax:</strong> Kamar dan orang dari fasilitas gratis atau dinas internal manajemen.</li>
             <li class="bg-amber-100/70 p-2 rounded-lg border border-amber-300 text-amber-950 font-medium">
-              <strong class="text-amber-900">★ 5. In-House Guests (E) – Total Physical Guests:</strong>
-              <div class="pl-2 border-l-2 border-amber-400 mt-0.5">
-                Total keseluruhan orang (jiwa) yang tidur di dalam hotel malam semalam. Menggabungkan seluruh tamu di kamar paket sarapan, kamar RO, dan kamar Comp/HU untuk mencerminkan kepadatan tamu hotel secara aktual.
-              </div>
+              <strong class="text-amber-900">★ Tamu In-House (E):</strong> 
+              <strong>SEMUA tamu fisik</strong> yang tidur di kamar hotel (Kamar Paket + Room Only + Comp/HU).
             </li>
           </ul>
         </div>
 
-        <!-- KELOMPOK 2 -->
         <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-          <h4 class="font-extrabold text-indigo-900 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
+          <h4 class="font-extrabold text-indigo-900 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
             <i class="fa-solid fa-id-card-clip"></i> KELOMPOK 2: KUOTA RESMI SISTEM (PMS ENTITLEMENT)
           </h4>
-          <p class="text-[11px] text-slate-500 mb-2 italic">Menghitung batas resmi berapa banyak porsi sarapan yang sah dinikmati tanpa penagihan kasir:</p>
-          <ul class="space-y-2 text-slate-700 text-[11px] sm:text-xs">
-            <li>
-              <strong class="text-slate-900">1. PMS Incl (F) – PMS Rate Inclusive Pax:</strong>
-              <div class="pl-2 border-l-2 border-indigo-400 mt-0.5">
-                Jumlah pax dari kamar berbayar yang paket harganya sudah mencakup sarapan (<em>breakfast included</em>).
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">2. Comp/VIP (G) – Complimentary &amp; VIP Entitled Pax:</strong>
-              <div class="pl-2 border-l-2 border-indigo-400 mt-0.5">
-                Jumlah porsi sarapan gratis yang disetujui secara resmi, baik dari jatah kamar Comp maupun voucher khusus bertanda tangan General Manager (GM).
-              </div>
-            </li>
-            <li>
-              <strong class="text-indigo-950 font-bold">3. Entitled (H) – Total Authorized Entitlement:</strong>
-              <div class="pl-2 border-l-2 border-indigo-500 mt-0.5">
-                <span class="font-mono font-bold text-indigo-700 bg-white px-1.5 py-0.5 rounded border border-indigo-200">Rumus: Entitled (H) = PMS Incl (F) + Comp/VIP (G)</span><br>
-                Batas maksimal jumlah orang yang berhak masuk dan makan di restoran dengan fasilitas kamar/voucher resmi.
-              </div>
-            </li>
+          <ul class="space-y-1.5 text-slate-700 text-[11px] sm:text-xs">
+            <li><strong>PMS Incl (F):</strong> Jatah sarapan dari kamar berbayar paket sarapan (2 pax/kamar).</li>
+            <li><strong>Comp &amp; VIP (G):</strong> Jatah sarapan resmi dari kamar complimentary (OC) atau voucher sarapan resmi bertanda tangan General Manager (ENT).</li>
+            <li><strong>Entitled (H) = F + G:</strong> Batas resmi porsi sarapan yang boleh disajikan tanpa tagihan kasir.</li>
           </ul>
         </div>
 
-        <!-- KELOMPOK 3 -->
         <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
-          <h4 class="font-extrabold text-amber-900 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
-            <i class="fa-solid fa-door-open"></i> KELOMPOK 3: REALISASI RESTORAN (PHYSICAL TURNOUT)
+          <h4 class="font-extrabold text-amber-900 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-door-open"></i> KELOMPOK 3: REALISASI FISIK RESTORAN (PHYSICAL TURNOUT)
           </h4>
-          <p class="text-[11px] text-slate-500 mb-2 italic">Data fisik piring dan orang yang riil masuk ke restoran pagi ini:</p>
-          <ul class="space-y-2 text-slate-700 text-[11px] sm:text-xs">
-            <li>
-              <strong class="text-slate-900">1. In-House Seated (I) – Actual In-House Diners Seated:</strong>
-              <div class="pl-2 border-l-2 border-amber-400 mt-0.5">
-                Jumlah tamu kamar paket dan tamu Comp/VIP/OC/ENT yang riil datang dan duduk makan di restoran. Diambil langsung dari lembar checklist greeter/hostess di pintu masuk restoran.
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">2. Extra Pax (J) – Paid Extra / Walk-in Adults:</strong>
-              <div class="pl-2 border-l-2 border-amber-400 mt-0.5">
-                Jumlah tamu dewasa yang membayar tiket sarapan langsung di kasir POS restoran (misal: tamu RO yang membeli sarapan atau tamu dari luar).
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">3. Kids (K) – Paid Children Pax:</strong>
-              <div class="pl-2 border-l-2 border-amber-400 mt-0.5">
-                Jumlah anak-anak yang membayar tiket sarapan tambahan di kasir POS (sesuai tarif anak/50%).
-              </div>
-            </li>
-            <li>
-              <strong class="text-amber-950 font-bold">4. Served (L) – Total Covers Served:</strong>
-              <div class="pl-2 border-l-2 border-amber-500 mt-0.5">
-                <span class="font-mono font-bold text-amber-800 bg-white px-1.5 py-0.5 rounded border border-amber-200">Rumus: Served (L) = In-House Seated (I) + Extra Pax (J) + Kids (K)</span><br>
-                Total seluruh fisik piring/tamu yang mengonsumsi sarapan di restoran pada pagi tersebut.
-              </div>
-            </li>
+          <ul class="space-y-1.5 text-slate-700 text-[11px] sm:text-xs">
+            <li><strong>Tamu Duduk Riil / Seated (I):</strong> Tamu kamar paket dan tamu fasilitas OC/ENT/Voucher resmi yang riil duduk sarapan (dihitung oleh greeter pintu).</li>
+            <li><strong>Extra Adult (J) &amp; Kids (K):</strong> Tamu tanpa fasilitas gratis (tamu RO/walk-in) yang membayar langsung di kasir POS restoran.</li>
+            <li><strong>Served (L) = I + J + K:</strong> Total seluruh piring yang dikeluarkan dapur pagi ini.</li>
           </ul>
         </div>
 
-        <!-- KELOMPOK 4 -->
         <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200">
-          <h4 class="font-extrabold text-rose-900 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
-            <i class="fa-solid fa-triangle-exclamation"></i> KELOMPOK 4: VARIANCE &amp; KONTROL AUDIT KEBOCORAN
+          <h4 class="font-extrabold text-rose-900 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation"></i> KELOMPOK 4: AUDIT SELISIH &amp; KEBOCORAN (LEAKAGE)
           </h4>
-          <p class="text-[11px] text-slate-500 mb-2 italic">Uji silang untuk mendeteksi apakah ada tamu tanpa jatah yang masuk makan:</p>
-          <ul class="space-y-2 text-slate-700 text-[11px] sm:text-xs">
-            <li>
-              <strong class="text-slate-900">1. Variance (M) – In-House Variance:</strong>
-              <div class="pl-2 border-l-2 border-rose-400 mt-0.5">
-                <span class="font-mono font-bold text-slate-800 bg-white px-1.5 py-0.5 rounded border border-rose-200">Rumus: Variance (M) = In-House Seated (I) - Entitled (H)</span><br>
-                Selisih antara tamu kamar yang duduk makan dibandingkan dengan kuota sah kamar. Nilai negatif (-) berarti ada tamu yang tidak sarapan (No-Show). Nilai positif (+) menandakan kelebihan tamu masuk (Leakage).
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">2. No-Show (N) – Entitled Guests Skipped Breakfast:</strong>
-              <div class="pl-2 border-l-2 border-rose-400 mt-0.5">
-                <span class="font-mono font-bold text-slate-800 bg-white px-1.5 py-0.5 rounded border border-rose-200">Rumus: Jika Entitled (H) &gt; Seated (I), No-Show = H - I. Selain itu = 0</span><br>
-                Jumlah porsi tamu yang punya jatah sarapan resmi tetapi tidak datang makan.
-              </div>
-            </li>
-            <li class="bg-rose-100 p-2.5 rounded-xl border border-rose-300">
-              <strong class="text-rose-950 font-bold">3. Leakage (O) – Unbilled Over-Pax (Kebocoran):</strong>
-              <div class="pl-2 border-l-2 border-rose-500 mt-0.5">
-                <span class="font-mono font-black text-rose-700 bg-white px-1.5 py-0.5 rounded border border-rose-300">Rumus: Jika Seated (I) &gt; Entitled (H), Leakage = I - H. Selain itu = 0</span><br>
-                <strong>Indikator kebocoran pendapatan.</strong> Terjadi jika jumlah tamu kamar yang makan melebihi kuota sah. Penyebab umumnya adalah tamu Room Only yang masuk tanpa dicek kuotanya atau kamar 2 pax membawa 3-4 pax tanpa bayar tiket tambahan.
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">4. Turnout (P) – Turnout Ratio %:</strong>
-              <div class="pl-2 border-l-2 border-rose-400 mt-0.5">
-                <span class="font-mono font-bold text-slate-800 bg-white px-1.5 py-0.5 rounded border border-rose-200">Rumus: Turnout (P) = (In-House Seated (I) / Entitled (H)) × 100%</span><br>
-                Persentase tingkat kehadiran tamu kamar. Rata-rata normal hotel berkisar antara 88% – 94%. Dipakai Executive Chef untuk memprediksi porsi masak agar tidak terjadi pemborosan makanan (<em>food waste</em>).
-              </div>
-            </li>
+          <ul class="space-y-1.5 text-slate-700 text-[11px] sm:text-xs">
+            <li><strong>Variance (M) = I - H:</strong> Selisih tamu duduk vs jatah resmi kamar.</li>
+            <li><strong>No-Show (N):</strong> Tamu memiliki fasilitas resmi namun tidak datang sarapan.</li>
+            <li><strong>Leakage (O):</strong> Tamu duduk melebihi kuota sah. Indikasi tamu RO atau orang tambahan masuk tanpa tiket bayar.</li>
+            <li><strong>Turnout Ratio (P) = (I / H) × 100%:</strong> Persentase kehadiran sarapan.</li>
           </ul>
         </div>
 
-        <!-- KELOMPOK 5 -->
         <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-          <h4 class="font-extrabold text-emerald-900 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
-            <i class="fa-solid fa-calculator"></i> KELOMPOK 5: KEUANGAN &amp; KONTROL BIAYA (FINANCIAL &amp; COST CONTROL)
+          <h4 class="font-extrabold text-emerald-900 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-calculator"></i> KELOMPOK 5: KEUANGAN &amp; PENGENDALIAN BIAYA
           </h4>
-          <p class="text-[11px] text-slate-500 mb-2 italic">Mengonversi hasil rekonsiliasi fisik ke dalam nilai rupiah:</p>
-          <ul class="space-y-2 text-slate-700 text-[11px] sm:text-xs">
-            <li>
-              <strong class="text-slate-900">1. Breakfast Allocation (Rp) – Room Rate Allocation:</strong>
-              <div class="pl-2 border-l-2 border-emerald-400 mt-0.5">
-                Nilai rupiah alokasi harga sarapan per orang yang dipotong dari tarif kamar (misalnya Rp100.000/pax). Kolom ini bersifat <em>editable</em> per baris tanggal.
-              </div>
+          <ul class="space-y-1.5 text-slate-700 text-[11px] sm:text-xs">
+            <li><strong>Alokasi Sarapan:</strong> Nilai sarapan internal per orang dari tarif kamar.</li>
+            <li><strong>Walk-in Rev (Q):</strong> Total uang tunai/kartu yang riil diterima kasir POS restoran.</li>
+            <li class="bg-rose-100 p-2 rounded-lg border border-rose-300 text-rose-950 font-bold">
+              Potensi Kerugian (R) = Leakage (O) × Alokasi Sarapan (Rp). Segera koordinasikan dengan Front Office sebelum tamu check-out!
             </li>
-            <li>
-              <strong class="text-slate-900">2. Walk-in Rev (Q) – Direct Cashier Revenue:</strong>
-              <div class="pl-2 border-l-2 border-emerald-400 mt-0.5">
-                <span class="font-mono font-bold text-emerald-800 bg-white px-1.5 py-0.5 rounded border border-emerald-200">Rumus: Walk-in Rev = (Extra Pax (J) × Tarif Dewasa) + (Kids (K) × Tarif Anak)</span><br>
-                Total uang tunai/kartu yang riil diterima kasir POS restoran dari penjualan sarapan tambahan.
-              </div>
-            </li>
-            <li class="bg-rose-100/90 p-2.5 rounded-xl border border-rose-300">
-              <strong class="text-rose-950 font-bold">3. Leak Loss (R) – Potential Revenue Loss Exposure:</strong>
-              <div class="pl-2 border-l-2 border-rose-500 mt-0.5">
-                <span class="font-mono font-black text-rose-700 bg-white px-1.5 py-0.5 rounded border border-rose-300">Rumus: Leak Loss (R) = Leakage (O) × Breakfast Allocation (Rp)</span><br>
-                Nilai estimasi kerugian finansial akibat tamu yang makan tanpa jatah/tanpa bayar. Duty Manager (DM) / Front Office harus segera menagihkannya ke rekening kamar tamu (<em>guest folio</em>) sebelum check-out!
-              </div>
-            </li>
-            <li>
-              <strong class="text-slate-900">4. Food Cost (S) – Estimated Food Production Cost:</strong>
-              <div class="pl-2 border-l-2 border-emerald-400 mt-0.5">
-                <span class="font-mono font-bold text-emerald-800 bg-white px-1.5 py-0.5 rounded border border-emerald-200">Rumus: Food Cost (S) = Served (L) × Standar Cost per Pax</span><br>
-                Estimasi total biaya bahan baku makanan yang dikeluarkan dapur untuk melayani seluruh piring yang keluar pagi tersebut.
-              </div>
-            </li>
+            <li><strong>Biaya Dapur (S) = Served (L) × Standar Biaya Bahan (Cost per Pax).</strong></li>
           </ul>
         </div>
-
       </div>
-
       <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
-        <button onclick="closeGuideModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 text-white font-extrabold text-xs transition active:scale-95 text-center">
-          Saya Mengerti (Tutup Panduan)
+        <button onclick="closeGuideModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 text-white font-extrabold text-xs">
+          Tutup Panduan
         </button>
       </div>
-
     </div>
   </div>
 
-  <!-- JAVASCRIPT LOGIC ENGINE -->
+  <!-- JAVASCRIPT ENGINE -->
   <script>
     const SUPABASE_URL = 'https://hupvhnvztvzqbdhuukpt.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cHZobnZ6dHZ6cWJkaHV1a3B0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNDY4NTIsImV4cCI6MjEwNTgyMjg1Mn0.E-XiAzngGIe_KAe2Znk201Jy55zwLUMOwL4cHhxQCPQ';
@@ -831,7 +774,7 @@
       try {
         supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       } catch (err) {
-        console.error('Supabase init error:', err);
+        console.error('Inisialisasi Supabase gagal:', err);
       }
     }
 
@@ -842,31 +785,53 @@
       FOOD_COST_PAX: 42000
     };
 
-    let currentMonth = 11;
-    let currentYear = 2026;
+    // AUTO-DETEKSI BULAN & TAHUN BERJALAN DARI SISTEM PERANGKAT
+    const nowDate = new Date();
+    let currentMonth = nowDate.getMonth() + 1;
+    let currentYear = nowDate.getFullYear();
+
     let daysData = [];
     let trendChartInstance = null;
     let compChartInstance = null;
     let mobileViewMode = 'cards';
 
+    function populateYearOptions() {
+      const selYear = document.getElementById('selYear');
+      selYear.innerHTML = '';
+      const startYear = Math.min(2025, currentYear - 1);
+      const endYear = Math.max(2028, currentYear + 2);
+      for (let y = startYear; y <= endYear; y++) {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = y;
+        if (y === currentYear) opt.selected = true;
+        selYear.appendChild(opt);
+      }
+    }
+
     function getDaysInMonth(year, month) {
       return new Date(year, month, 0).getDate();
     }
 
-    function getEnglishDayName(dateStr) {
+    function getIndonesianDayName(dateStr) {
       const d = new Date(dateStr);
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       return days[d.getDay()];
+    }
+
+    function getMonthName(m) {
+      const names = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      return names[m];
     }
 
     function formatPureNumber(num) {
       if (num === null || num === undefined || isNaN(num) || num === 0) return '0';
-      return Math.round(num).toLocaleString('en-US');
+      return Math.round(num).toLocaleString('id-ID');
     }
 
     function formatNum(num, decimals = 0) {
       if (num === null || num === undefined || isNaN(num)) return '0';
-      return Number(num).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      return Number(num).toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     }
 
     function showCloudSyncBadge() {
@@ -877,13 +842,13 @@
       }
     }
 
-    function openGuideModal() {
-      document.getElementById('guideModal').classList.remove('hidden');
+    function openGuideModal() { document.getElementById('guideModal').classList.remove('hidden'); }
+    function closeGuideModal() { document.getElementById('guideModal').classList.add('hidden'); }
+    function openKitchenModal() { 
+      calculateKitchenForecast();
+      document.getElementById('kitchenModal').classList.remove('hidden'); 
     }
-
-    function closeGuideModal() {
-      document.getElementById('guideModal').classList.add('hidden');
-    }
+    function closeKitchenModal() { document.getElementById('kitchenModal').classList.add('hidden'); }
 
     function setMobileView(mode) {
       mobileViewMode = mode;
@@ -895,34 +860,21 @@
       if (mode === 'cards') {
         cardsEl.classList.remove('hidden');
         tableEl.classList.add('hidden');
-        tableEl.classList.remove('block');
         btnCards.className = 'px-2.5 py-1 rounded-lg bg-white text-brand-700 shadow-sm font-extrabold text-[11px]';
         btnTable.className = 'px-2.5 py-1 rounded-lg text-slate-600 text-[11px]';
       } else {
         cardsEl.classList.add('hidden');
         tableEl.classList.remove('hidden');
-        tableEl.classList.add('block');
         btnTable.className = 'px-2.5 py-1 rounded-lg bg-white text-brand-700 shadow-sm font-extrabold text-[11px]';
         btnCards.className = 'px-2.5 py-1 rounded-lg text-slate-600 text-[11px]';
       }
     }
 
     function updateRateSettings() {
-      const adult = Number(document.getElementById('cfgRateAdult').value) || 0;
-      const kids = Number(document.getElementById('cfgRateKids').value) || 0;
-      const alloc = Number(document.getElementById('cfgRateAlloc').value) || 0;
-      const cost = Number(document.getElementById('cfgRateCost').value) || 0;
-
-      RATES.ADULT_WALKIN = adult;
-      RATES.KIDS = kids;
-      RATES.BREAKFAST_ALLOCATION = alloc;
-      RATES.FOOD_COST_PAX = cost;
-
-      const hintAdult = document.getElementById('lblHintAdult');
-      if (hintAdult) hintAdult.textContent = `(@ ${formatPureNumber(adult)})`;
-      const hintKids = document.getElementById('lblHintKids');
-      if (hintKids) hintKids.textContent = `(@ ${formatPureNumber(kids)})`;
-
+      RATES.ADULT_WALKIN = Number(document.getElementById('cfgRateAdult').value) || 0;
+      RATES.KIDS = Number(document.getElementById('cfgRateKids').value) || 0;
+      RATES.BREAKFAST_ALLOCATION = Number(document.getElementById('cfgRateAlloc').value) || 0;
+      RATES.FOOD_COST_PAX = Number(document.getElementById('cfgRateCost').value) || 0;
       renderTable();
     }
 
@@ -934,7 +886,7 @@
         const mm = String(currentMonth).padStart(2, '0');
         const dd = String(day).padStart(2, '0');
         const dateStr = `${currentYear}-${mm}-${dd}`;
-        const dayName = getEnglishDayName(dateStr);
+        const dayName = getIndonesianDayName(dateStr);
 
         daysData.push({
           dayNum: day,
@@ -952,8 +904,11 @@
           kids: null,
           allocation: null,
           remarks: '',
+          leakRooms: '',
           cashier: '',
           supervisor: '',
+          isSpvVerified: false,
+          isAuditLocked: false,
           isFilled: false
         });
       }
@@ -970,7 +925,7 @@
           .eq('year', currentYear);
 
         if (error) {
-          console.warn('Gagal memuat data dari Supabase:', error.message);
+          console.warn('Gagal mengambil data dari Supabase:', error.message);
           return;
         }
 
@@ -990,8 +945,11 @@
               daysData[idx].kids = dbRow.kids;
               daysData[idx].allocation = dbRow.allocation;
               daysData[idx].remarks = dbRow.remarks || '';
+              daysData[idx].leakRooms = dbRow.leak_rooms || '';
               daysData[idx].cashier = dbRow.cashier || '';
               daysData[idx].supervisor = dbRow.supervisor || '';
+              daysData[idx].isSpvVerified = dbRow.is_spv_verified || false;
+              daysData[idx].isAuditLocked = dbRow.is_audit_locked || false;
               daysData[idx].isFilled = dbRow.is_filled;
             }
           });
@@ -999,7 +957,7 @@
           showCloudSyncBadge();
         }
       } catch (e) {
-        console.error('Supabase fetch exception:', e);
+        console.error('Pengecualian Supabase:', e);
       }
     }
 
@@ -1024,8 +982,11 @@
         kids: d.kids || 0,
         allocation: (d.allocation !== null && d.allocation !== undefined) ? d.allocation : RATES.BREAKFAST_ALLOCATION,
         remarks: d.remarks || '',
+        leak_rooms: d.leakRooms || '',
         cashier: d.cashier || '',
         supervisor: d.supervisor || '',
+        is_spv_verified: d.isSpvVerified || false,
+        is_audit_locked: d.isAuditLocked || false,
         is_filled: d.isFilled,
         updated_at: new Date().toISOString()
       };
@@ -1035,13 +996,9 @@
           .from('breakfast_reconciliation')
           .upsert(payload, { onConflict: 'date' });
 
-        if (error) {
-          console.error('Supabase save error:', error.message);
-        } else {
-          showCloudSyncBadge();
-        }
+        if (!error) showCloudSyncBadge();
       } catch (err) {
-        console.error('Supabase upsert exception:', err);
+        console.error('Gagal sinkronisasi data:', err);
       }
     }
 
@@ -1058,16 +1015,9 @@
       if (!d.isFilled && d.seated === null && d.pms === null && d.occ === null) {
         return {
           ...d,
-          entitled: null,
-          served: null,
-          variance: null,
-          noShow: null,
-          leakage: null,
-          turnout: null,
-          walkinRev: null,
-          leakLoss: null,
-          foodCost: null,
-          effectiveAlloc: RATES.BREAKFAST_ALLOCATION
+          entitled: null, served: null, variance: null, noShow: null,
+          leakage: null, turnout: null, walkinRev: null, leakLoss: null,
+          foodCost: null, effectiveAlloc: RATES.BREAKFAST_ALLOCATION
         };
       }
 
@@ -1095,17 +1045,8 @@
       const foodCost = served * RATES.FOOD_COST_PAX;
 
       return {
-        ...d,
-        entitled,
-        served,
-        variance,
-        noShow,
-        leakage,
-        turnout,
-        walkinRev,
-        leakLoss,
-        foodCost,
-        effectiveAlloc
+        ...d, entitled, served, variance, noShow, leakage,
+        turnout, walkinRev, leakLoss, foodCost, effectiveAlloc
       };
     }
 
@@ -1114,6 +1055,10 @@
       const mobileCardsContainer = document.getElementById('mobileCardsContainer');
       tbody.innerHTML = '';
       mobileCardsContainer.innerHTML = '';
+
+      const todayCheck = new Date();
+      const isCurrentPeriod = (todayCheck.getMonth() + 1 === currentMonth && todayCheck.getFullYear() === currentYear);
+      const todayDayNum = todayCheck.getDate();
 
       let filledDaysCount = 0;
       let leakageCasesCount = 0;
@@ -1128,19 +1073,23 @@
       daysData.forEach((item, idx) => {
         const c = computeDayRecord(item);
         const isLeak = c.leakage && c.leakage > 0;
+        const isToday = isCurrentPeriod && (item.dayNum === todayDayNum);
         if (isLeak) leakageCasesCount++;
         if (item.isFilled) filledDaysCount++;
 
         const allocValueDisplay = item.allocation !== null ? item.allocation : RATES.BREAKFAST_ALLOCATION;
 
-        // Desktop Table Row
+        // Baris Tabel Desktop
         const tr = document.createElement('tr');
         const zebra = idx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white';
-        tr.className = `hover:bg-blue-50/80 transition font-mono-num ${item.isFilled ? zebra : 'bg-white/40 text-slate-400'}`;
+        const todayHighlight = isToday ? 'ring-2 ring-inset ring-brand-500 bg-brand-50/40' : '';
+        tr.className = `hover:bg-blue-50/80 transition font-mono-num ${item.isFilled ? zebra : 'bg-white/40 text-slate-400'} ${todayHighlight}`;
 
         tr.innerHTML = `
-          <td class="py-2.5 px-2 text-center border-r border-slate-200 font-bold ${item.isFilled ? 'text-slate-800' : 'text-slate-400'}">${c.date}</td>
-          <td class="py-2.5 px-2 text-center border-r border-slate-200 font-sans ${c.dayName === 'Saturday' || c.dayName === 'Sunday' ? 'text-amber-600 font-extrabold' : 'text-slate-600'}">${c.dayName}</td>
+          <td class="py-2.5 px-2 text-center border-r border-slate-200 font-bold ${isToday ? 'text-brand-700' : item.isFilled ? 'text-slate-800' : 'text-slate-400'}">
+            ${c.date} ${isToday ? '<span class="block text-[8.5px] font-sans uppercase bg-brand-600 text-white rounded px-1 mt-0.5">Hari Ini</span>' : ''}
+          </td>
+          <td class="py-2.5 px-2 text-center border-r border-slate-200 font-sans ${c.dayName === 'Sabtu' || c.dayName === 'Minggu' ? 'text-amber-600 font-extrabold' : 'text-slate-600'}">${c.dayName}</td>
           
           <td class="py-2.5 px-2 text-right border-r border-slate-200 text-slate-800">${c.occ !== null ? formatNum(c.occ) : '-'}</td>
           <td class="py-2.5 px-2 text-right border-r border-slate-200 text-slate-600">${c.ro !== null ? formatNum(c.ro) : '-'}</td>
@@ -1159,81 +1108,83 @@
 
           <td class="py-2.5 px-2 text-right border-r border-slate-200 ${c.variance !== null && c.variance < 0 ? 'text-slate-500' : c.variance > 0 ? 'text-rose-600 font-black' : ''}">${c.variance !== null ? (c.variance > 0 ? '+' + c.variance : c.variance) : '-'}</td>
           <td class="py-2.5 px-2 text-right border-r border-slate-200 text-slate-500">${c.noShow !== null ? formatNum(c.noShow) : '-'}</td>
-          <td class="py-2.5 px-2 text-right border-r border-slate-200 font-black ${isLeak ? 'bg-rose-100 text-rose-700 animate-pulse' : ''}">${c.leakage !== null ? (c.leakage > 0 ? c.leakage : 0) : '-'}</td>
+          <td class="py-2.5 px-2 text-right border-r border-slate-200 font-black ${isLeak ? 'bg-rose-100 text-rose-700' : ''}">${c.leakage !== null ? (c.leakage > 0 ? c.leakage : 0) : '-'}</td>
           <td class="py-2.5 px-2 text-right border-r border-slate-200 text-amber-700 font-bold">${c.turnout !== null ? (c.turnout * 100).toFixed(1) + '%' : '-'}</td>
 
           <td class="py-2 px-1 text-right border-r border-slate-200">
-            <input type="number" step="1000" value="${allocValueDisplay}" onchange="updateRowAllocation(${c.dayNum}, this.value)" class="w-24 px-1.5 py-0.5 text-right font-bold text-amber-800 bg-amber-50/60 border border-amber-200 rounded focus:bg-white focus:outline-none focus:border-amber-600 text-[10.5px]">
+            <input type="number" step="1000" value="${allocValueDisplay}" onchange="updateRowAllocation(${c.dayNum}, this.value)" ${item.isAuditLocked ? 'disabled' : ''} class="w-24 px-1.5 py-0.5 text-right font-bold text-amber-800 bg-amber-50/60 border border-amber-200 rounded focus:bg-white text-[10.5px]">
           </td>
 
           <td class="py-2.5 px-2 text-right border-r border-slate-200 text-emerald-700 font-bold">${c.walkinRev !== null ? formatPureNumber(c.walkinRev) : '-'}</td>
           <td class="py-2.5 px-2 text-right border-r border-slate-200 font-black ${isLeak ? 'text-rose-600' : 'text-slate-400'}">${c.leakLoss !== null ? formatPureNumber(c.leakLoss) : '-'}</td>
           <td class="py-2.5 px-2 text-right border-r border-slate-200 text-slate-700 font-medium">${c.foodCost !== null ? formatPureNumber(c.foodCost) : '-'}</td>
 
-          <td class="py-2.5 px-2 border-r border-slate-200 font-sans text-left truncate max-w-[130px] text-slate-600" title="${c.remarks || ''}">${c.remarks || '-'}</td>
+          <td class="py-2.5 px-2 border-r border-slate-200 font-sans text-left truncate max-w-[130px] text-slate-600" title="${c.leakRooms ? 'Kamar: ' + c.leakRooms + ' | ' : ''}${c.remarks || ''}">
+            ${c.leakRooms ? `<span class="text-rose-600 font-bold">[${c.leakRooms}]</span> ` : ''}${c.remarks || '-'}
+          </td>
           <td class="py-2.5 px-2 border-r border-slate-200 font-sans text-center text-brand-700 font-semibold truncate max-w-[85px] bg-blue-50/40">${c.cashier || '-'}</td>
-          <td class="py-2.5 px-2 border-r border-slate-200 font-sans text-center text-slate-500 truncate max-w-[85px]">${c.supervisor || '-'}</td>
+          <td class="py-2.5 px-2 border-r border-slate-200 font-sans text-center text-xs">
+            ${c.isAuditLocked ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[9px]"><i class="fa-solid fa-lock mr-0.5"></i>Terkunci</span>' : c.isSpvVerified ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[9px]"><i class="fa-solid fa-check mr-0.5"></i>Dicek</span>' : '<span class="text-slate-400 text-[10px]">-</span>'}
+          </td>
           <td class="py-2.5 px-2 text-center no-print">
-            <button onclick="openInputModalForDay(${c.dayNum})" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-brand-600 hover:text-white text-slate-700 text-[10px] font-sans font-bold border border-slate-200 transition shadow-sm" title="Entry / Edit Today">
-              <i class="fa-solid fa-pen-to-square"></i>
+            <button onclick="openInputModalForDay(${c.dayNum})" class="px-2 py-1 rounded-lg ${item.isAuditLocked ? 'bg-slate-200 text-slate-500' : 'bg-slate-100 hover:bg-brand-600 hover:text-white text-slate-700'} text-[10px] font-sans font-bold border border-slate-200 transition shadow-sm" title="Edit">
+              <i class="fa-solid ${item.isAuditLocked ? 'fa-lock' : 'fa-pen-to-square'}"></i>
             </button>
           </td>
         `;
         tbody.appendChild(tr);
 
-        // Mobile Card View
+        // Tampilan Kartu Mobile
         const mCard = document.createElement('div');
-        mCard.className = `p-3.5 rounded-2xl bg-white border ${isLeak ? 'border-rose-300 ring-1 ring-rose-200' : 'border-slate-200'} shadow-sm space-y-2.5 transition active:scale-[0.99]`;
+        if (isToday) mCard.id = 'todayMobileCard';
+        mCard.className = `p-3.5 rounded-2xl bg-white border ${isToday ? 'border-brand-500 ring-2 ring-brand-200' : isLeak ? 'border-rose-300 ring-1 ring-rose-200' : 'border-slate-200'} shadow-sm space-y-2.5`;
 
         mCard.innerHTML = `
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <div class="flex items-center space-x-2">
-              <span class="w-7 h-7 rounded-lg ${item.isFilled ? 'bg-brand-600 text-white' : 'bg-slate-200 text-slate-600'} flex items-center justify-center font-black text-xs font-mono">
+              <span class="w-7 h-7 rounded-lg ${isToday || item.isFilled ? 'bg-brand-600 text-white' : 'bg-slate-200 text-slate-600'} flex items-center justify-center font-black text-xs font-mono">
                 ${c.dayNum}
               </span>
               <div>
                 <span class="font-bold text-xs text-slate-800">${c.date}</span>
-                <span class="text-[10.5px] font-semibold ${c.dayName === 'Saturday' || c.dayName === 'Sunday' ? 'text-amber-600' : 'text-slate-500'}">(${c.dayName})</span>
+                <span class="text-[10.5px] font-semibold text-slate-500">(${c.dayName})</span>
+                ${isToday ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-brand-100 text-brand-800 text-[9px] font-extrabold">Hari Ini</span>' : ''}
               </div>
             </div>
             
             <div class="flex items-center space-x-1.5">
-              ${isLeak ? '<span class="px-2 py-0.5 rounded-full text-[9.5px] font-black bg-rose-100 text-rose-700 border border-rose-300 animate-pulse">LEAKAGE</span>' : ''}
+              ${c.isAuditLocked ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-100 text-purple-800"><i class="fa-solid fa-lock mr-0.5"></i>Kunci</span>' : ''}
+              ${isLeak ? '<span class="px-2 py-0.5 rounded-full text-[9.5px] font-black bg-rose-100 text-rose-700 border border-rose-300">SELISIH</span>' : ''}
               <button onclick="openInputModalForDay(${c.dayNum})" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-brand-600 hover:text-white text-brand-700 font-extrabold text-xs border border-slate-200 shadow-sm transition">
-                <i class="fa-solid fa-pen-to-square mr-1"></i>${item.isFilled ? 'Edit' : 'Input'}
+                <i class="fa-solid ${item.isAuditLocked ? 'fa-lock' : 'fa-pen-to-square'} mr-1"></i>${item.isFilled ? 'Buka' : 'Entri'}
               </button>
             </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-center text-xs">
             <div class="p-2 rounded-xl bg-amber-50/70 border border-amber-200/80">
-              <span class="text-[9.5px] text-amber-800 block font-bold">Entitled (H)</span>
+              <span class="text-[9.5px] text-amber-800 block font-bold">Jatah Kuota (H)</span>
               <span class="font-mono font-black text-amber-900 text-sm">${c.entitled !== null ? formatNum(c.entitled) : '-'}</span>
-              <span class="text-[8.5px] text-amber-700 block">Jatah Kuota</span>
             </div>
             <div class="p-2 rounded-xl bg-blue-50/70 border border-blue-200/80">
-              <span class="text-[9.5px] text-brand-700 block font-bold">Seated (I)</span>
+              <span class="text-[9.5px] text-brand-700 block font-bold">Tamu Duduk (I)</span>
               <span class="font-mono font-black text-brand-900 text-sm">${c.seated !== null ? formatNum(c.seated) : '-'}</span>
-              <span class="text-[8.5px] text-brand-600 block">Duduk Riil</span>
             </div>
             <div class="p-2 rounded-xl ${isLeak ? 'bg-rose-100 border border-rose-300' : 'bg-slate-50 border border-slate-200'}">
-              <span class="text-[9.5px] ${isLeak ? 'text-rose-700 font-black' : 'text-slate-500 font-bold'} block">Leakage (O)</span>
+              <span class="text-[9.5px] ${isLeak ? 'text-rose-700 font-black' : 'text-slate-500 font-bold'} block">Over-Pax (O)</span>
               <span class="font-mono font-black ${isLeak ? 'text-rose-700' : 'text-slate-700'} text-sm">${c.leakage !== null ? c.leakage : '0'}</span>
-              <span class="text-[8.5px] ${isLeak ? 'text-rose-600 font-bold' : 'text-slate-400'} block">Over-Pax</span>
             </div>
           </div>
 
+          ${c.leakRooms ? `<div class="text-[10px] text-rose-700 bg-rose-50 p-2 rounded-xl border border-rose-200 font-semibold"><i class="fa-solid fa-door-closed mr-1"></i>Kamar Over-Pax: ${c.leakRooms}</div>` : ''}
+
           <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100 text-slate-600">
             <div>
-              <span class="text-slate-400">Total Served:</span>
-              <span class="font-mono font-bold text-slate-800">${c.served !== null ? formatNum(c.served) : '-'} Pax</span>
+              <span class="text-slate-400">Total Piring:</span>
+              <span class="font-mono font-bold text-slate-800">${c.served !== null ? formatNum(c.served) : '-'} Porsi</span>
             </div>
             <div>
-              <span class="text-slate-400">Bkf Alloc:</span>
-              <span class="font-mono font-bold text-amber-800">Rp ${formatPureNumber(c.effectiveAlloc)}</span>
-            </div>
-            <div>
-              <span class="text-slate-400">Loss:</span>
+              <span class="text-slate-400">Kerugian:</span>
               <span class="font-mono font-black ${isLeak ? 'text-rose-600' : 'text-slate-500'}">Rp ${c.leakLoss !== null ? formatPureNumber(c.leakLoss) : '0'}</span>
             </div>
           </div>
@@ -1267,7 +1218,7 @@
       document.getElementById('totalDaysCount').textContent = daysData.length;
       document.getElementById('leakageDetectedCount').textContent = leakageCasesCount + ' Kasus';
 
-      document.getElementById('totDaysLabel').textContent = filledDaysCount + ' Days';
+      document.getElementById('totDaysLabel').textContent = filledDaysCount + ' Hari';
       document.getElementById('totOcc').textContent = formatNum(sumOcc);
       document.getElementById('totRO').textContent = formatNum(sumRO);
       document.getElementById('totCompRms').textContent = formatNum(sumCompRms);
@@ -1315,17 +1266,8 @@
       document.getElementById('avgCost').textContent = formatPureNumber(sumCost / divisor);
 
       updateDashboardData({
-        filledDaysCount,
-        sumServed,
-        avgTurnoutMTD,
-        sumRev,
-        sumNoShow,
-        sumLeakage,
-        sumLoss,
-        sumSeated,
-        sumWalkin,
-        sumKids,
-        divisor
+        filledDaysCount, sumServed, avgTurnoutMTD, sumRev, sumNoShow,
+        sumLeakage, sumLoss, sumSeated, sumWalkin, sumKids, divisor
       });
     }
 
@@ -1352,23 +1294,10 @@
     Chart.register(ChartDataLabels);
 
     function renderCharts(data) {
-      const labels = daysData.map(d => 'H-' + d.dayNum);
-      
-      const entitledSeries = daysData.map(d => {
-        if (!d.isFilled) return null;
-        const c = computeDayRecord(d);
-        return c.entitled;
-      });
-      const servedSeries = daysData.map(d => {
-        if (!d.isFilled) return null;
-        const c = computeDayRecord(d);
-        return c.served;
-      });
-      const leakageSeries = daysData.map(d => {
-        if (!d.isFilled) return null;
-        const c = computeDayRecord(d);
-        return (c.leakage && c.leakage > 0) ? c.leakage : null;
-      });
+      const labels = daysData.map(d => 'Tgl ' + d.dayNum);
+      const entitledSeries = daysData.map(d => d.isFilled ? computeDayRecord(d).entitled : null);
+      const servedSeries = daysData.map(d => d.isFilled ? computeDayRecord(d).served : null);
+      const leakageSeries = daysData.map(d => (d.isFilled && computeDayRecord(d).leakage > 0) ? computeDayRecord(d).leakage : null);
 
       const ctxTrend = document.getElementById('trendChart').getContext('2d');
       if (trendChartInstance) trendChartInstance.destroy();
@@ -1379,7 +1308,7 @@
           labels: labels,
           datasets: [
             {
-              label: 'Served (L)',
+              label: 'Piring Keluar (L)',
               data: servedSeries,
               borderColor: '#0076b5',
               backgroundColor: 'rgba(0, 118, 181, 0.08)',
@@ -1395,7 +1324,7 @@
               }
             },
             {
-              label: 'Entitled (H)',
+              label: 'Jatah Kuota Sah (H)',
               data: entitledSeries,
               borderColor: '#d97706',
               borderWidth: 1.5,
@@ -1411,7 +1340,7 @@
               }
             },
             {
-              label: 'Leakage (O)',
+              label: 'Selisih Bocor (O)',
               data: leakageSeries,
               borderColor: '#e11d48',
               backgroundColor: '#e11d48',
@@ -1429,8 +1358,6 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 16, bottom: 4 } },
-          interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { labels: { color: '#334155', font: { family: 'Plus Jakarta Sans', size: 9.5, weight: 'bold' } } },
             tooltip: { enabled: true }
@@ -1448,7 +1375,7 @@
       compChartInstance = new Chart(ctxComp, {
         type: 'doughnut',
         data: {
-          labels: ['In-House Seated', 'Extra Adult', 'Kids Pax'],
+          labels: ['Tamu In-House', 'Dewasa Kasir', 'Anak-Anak'],
           datasets: [{
             data: [data.sumSeated || 0, data.sumWalkin || 0, data.sumKids || 0],
             backgroundColor: ['#0076b5', '#10b981', '#f59e0b'],
@@ -1514,7 +1441,7 @@
       const d = daysData.find(item => item.dayNum == dayNum);
       if (!d) return;
 
-      document.getElementById('modalDateLabel').textContent = `${d.dayName}, ${getMonthName(currentMonth)} ${d.dayNum}, ${currentYear}`;
+      document.getElementById('modalDateLabel').textContent = `${d.dayName}, ${d.dayNum} ${getMonthName(currentMonth)} ${currentYear}`;
 
       document.getElementById('inpOcc').value = d.occ !== null ? d.occ : '';
       document.getElementById('inpRO').value = d.ro !== null ? d.ro : '';
@@ -1534,13 +1461,22 @@
         : RATES.BREAKFAST_ALLOCATION;
 
       document.getElementById('inpRemarks').value = d.remarks || '';
+      document.getElementById('inpLeakRooms').value = d.leakRooms || '';
       document.getElementById('inpCashier').value = d.cashier || '';
-      document.getElementById('inpSupervisor').value = d.supervisor || 'Captain On Duty';
+      document.getElementById('inpSupervisor').value = d.supervisor || 'Captain Bertugas';
 
-      const hintAdult = document.getElementById('lblHintAdult');
-      if (hintAdult) hintAdult.textContent = `(@ ${formatPureNumber(RATES.ADULT_WALKIN)})`;
-      const hintKids = document.getElementById('lblHintKids');
-      if (hintKids) hintKids.textContent = `(@ ${formatPureNumber(RATES.KIDS)})`;
+      document.getElementById('chkSpvVerified').checked = d.isSpvVerified || false;
+      document.getElementById('chkAuditLocked').checked = d.isAuditLocked || false;
+
+      const isLocked = d.isAuditLocked || false;
+      const inputs = ['inpOcc', 'inpRO', 'inpCompRms', 'inpCompPax', 'inpInh', 'inpPMS', 'inpComp', 'inpSeated', 'inpWalkin', 'inpKids', 'inpAlloc', 'inpRemarks', 'inpLeakRooms', 'inpCashier', 'inpSupervisor'];
+      inputs.forEach(id => {
+        document.getElementById(id).disabled = isLocked;
+      });
+      document.getElementById('btnSaveData').disabled = isLocked;
+      document.getElementById('btnSaveData').className = isLocked 
+        ? 'px-5 py-2.5 rounded-xl bg-slate-300 text-slate-500 font-black text-xs cursor-not-allowed'
+        : 'px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs shadow-md active:scale-95 transition';
 
       recalcModalPreview();
     }
@@ -1567,13 +1503,48 @@
       document.getElementById('prevLeakage').textContent = formatPureNumber(estimatedLoss);
 
       const badge = document.getElementById('previewAlertBadge');
+      const btnWA = document.getElementById('btnSendWA');
+
       if (leakage > 0) {
         badge.className = 'px-2.5 py-0.5 rounded-full text-[9.5px] font-black bg-rose-100 text-rose-700 border border-rose-300 animate-pulse';
-        badge.textContent = `ALERT: Leakage ${leakage} Pax!`;
+        badge.textContent = `PERINGATAN: Selisih ${leakage} Pax!`;
+        btnWA.classList.remove('hidden');
+        btnWA.classList.add('flex');
       } else {
         badge.className = 'px-2.5 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
-        badge.textContent = 'Status Normal';
+        badge.textContent = 'Status Seimbang';
+        btnWA.classList.add('hidden');
+        btnWA.classList.remove('flex');
       }
+    }
+
+    function sendWhatsAppLeakageAlert() {
+      const dayNum = document.getElementById('modalDaySelect').value;
+      const d = daysData.find(item => item.dayNum == dayNum);
+      const pms = Number(document.getElementById('inpPMS').value || 0);
+      const comp = Number(document.getElementById('inpComp').value || 0);
+      const entitled = pms + comp;
+      const seated = Number(document.getElementById('inpSeated').value || 0);
+      const leakage = seated > entitled ? (seated - entitled) : 0;
+      const alloc = Number(document.getElementById('inpAlloc').value) || RATES.BREAKFAST_ALLOCATION;
+      const loss = leakage * alloc;
+      const rooms = document.getElementById('inpLeakRooms').value || 'Belum ada rincian nomor kamar';
+      const spv = document.getElementById('inpSupervisor').value || 'Supervisor On Duty';
+
+      const pesan = `*PERINGATAN AUDIT SARAPAN PHB*\n` +
+                    `Tanggal: ${d.dayName}, ${d.dayNum} ${getMonthName(currentMonth)} ${currentYear}\n` +
+                    `---------------------------------------\n` +
+                    `• Jatah Kuota Sah: ${entitled} Pax\n` +
+                    `• Tamu Duduk Riil: ${seated} Pax\n` +
+                    `• *Selisih Over-Pax (Leakage): ${leakage} Pax*\n` +
+                    `• *Estimasi Kerugian: Rp ${formatPureNumber(loss)}*\n` +
+                    `• *Kamar Bermasalah:* ${rooms}\n` +
+                    `---------------------------------------\n` +
+                    `Mohon tim Front Office / Duty Manager memeriksa folio kamar di atas sebelum tamu check-out.\n` +
+                    `Pelapor: ${spv}`;
+
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
     }
 
     async function saveModalData() {
@@ -1581,37 +1552,26 @@
       const idx = daysData.findIndex(item => item.dayNum === dayNum);
       if (idx === -1) return;
 
-      const occVal = document.getElementById('inpOcc').value;
-      const roVal = document.getElementById('inpRO').value;
-      const compRmsVal = document.getElementById('inpCompRms').value;
-      const compPaxVal = document.getElementById('inpCompPax').value;
-      const inhVal = document.getElementById('inpInh').value;
+      daysData[idx].occ = document.getElementById('inpOcc').value !== '' ? Number(document.getElementById('inpOcc').value) : 0;
+      daysData[idx].ro = document.getElementById('inpRO').value !== '' ? Number(document.getElementById('inpRO').value) : 0;
+      daysData[idx].compRms = document.getElementById('inpCompRms').value !== '' ? Number(document.getElementById('inpCompRms').value) : 0;
+      daysData[idx].compPax = document.getElementById('inpCompPax').value !== '' ? Number(document.getElementById('inpCompPax').value) : 0;
+      daysData[idx].inh = document.getElementById('inpInh').value !== '' ? Number(document.getElementById('inpInh').value) : 0;
 
-      const pmsVal = document.getElementById('inpPMS').value;
-      const compVal = document.getElementById('inpComp').value;
+      daysData[idx].pms = document.getElementById('inpPMS').value !== '' ? Number(document.getElementById('inpPMS').value) : 0;
+      daysData[idx].comp = document.getElementById('inpComp').value !== '' ? Number(document.getElementById('inpComp').value) : 0;
 
-      const seatedVal = document.getElementById('inpSeated').value;
-      const walkinVal = document.getElementById('inpWalkin').value;
-      const kidsVal = document.getElementById('inpKids').value;
-      const allocVal = document.getElementById('inpAlloc').value;
-
-      daysData[idx].occ = occVal !== '' ? Number(occVal) : 0;
-      daysData[idx].ro = roVal !== '' ? Number(roVal) : 0;
-      daysData[idx].compRms = compRmsVal !== '' ? Number(compRmsVal) : 0;
-      daysData[idx].compPax = compPaxVal !== '' ? Number(compPaxVal) : 0;
-      daysData[idx].inh = inhVal !== '' ? Number(inhVal) : 0;
-
-      daysData[idx].pms = pmsVal !== '' ? Number(pmsVal) : 0;
-      daysData[idx].comp = compVal !== '' ? Number(compVal) : 0;
-
-      daysData[idx].seated = seatedVal !== '' ? Number(seatedVal) : 0;
-      daysData[idx].walkin = walkinVal !== '' ? Number(walkinVal) : 0;
-      daysData[idx].kids = kidsVal !== '' ? Number(kidsVal) : 0;
-      daysData[idx].allocation = allocVal !== '' ? Number(allocVal) : RATES.BREAKFAST_ALLOCATION;
+      daysData[idx].seated = document.getElementById('inpSeated').value !== '' ? Number(document.getElementById('inpSeated').value) : 0;
+      daysData[idx].walkin = document.getElementById('inpWalkin').value !== '' ? Number(document.getElementById('inpWalkin').value) : 0;
+      daysData[idx].kids = document.getElementById('inpKids').value !== '' ? Number(document.getElementById('inpKids').value) : 0;
+      daysData[idx].allocation = document.getElementById('inpAlloc').value !== '' ? Number(document.getElementById('inpAlloc').value) : RATES.BREAKFAST_ALLOCATION;
 
       daysData[idx].remarks = document.getElementById('inpRemarks').value;
+      daysData[idx].leakRooms = document.getElementById('inpLeakRooms').value;
       daysData[idx].cashier = document.getElementById('inpCashier').value;
       daysData[idx].supervisor = document.getElementById('inpSupervisor').value;
+      daysData[idx].isSpvVerified = document.getElementById('chkSpvVerified').checked;
+      daysData[idx].isAuditLocked = document.getElementById('chkAuditLocked').checked;
       daysData[idx].isFilled = true;
 
       closeInputModal();
@@ -1624,25 +1584,35 @@
       const idx = daysData.findIndex(item => item.dayNum === dayNum);
       if (idx === -1) return;
 
-      daysData[idx].occ = null;
-      daysData[idx].ro = null;
-      daysData[idx].compRms = null;
-      daysData[idx].compPax = null;
-      daysData[idx].inh = null;
-      daysData[idx].pms = null;
-      daysData[idx].comp = null;
-      daysData[idx].seated = null;
-      daysData[idx].walkin = null;
-      daysData[idx].kids = null;
-      daysData[idx].allocation = null;
-      daysData[idx].remarks = '';
-      daysData[idx].cashier = '';
-      daysData[idx].supervisor = '';
+      daysData[idx].occ = null; daysData[idx].ro = null; daysData[idx].compRms = null;
+      daysData[idx].compPax = null; daysData[idx].inh = null; daysData[idx].pms = null;
+      daysData[idx].comp = null; daysData[idx].seated = null; daysData[idx].walkin = null;
+      daysData[idx].kids = null; daysData[idx].allocation = null; daysData[idx].remarks = '';
+      daysData[idx].leakRooms = ''; daysData[idx].cashier = ''; daysData[idx].supervisor = '';
+      daysData[idx].isSpvVerified = false; daysData[idx].isAuditLocked = false;
       daysData[idx].isFilled = false;
 
       loadDayDataToModal(dayNum);
       renderTable();
       await syncDayToSupabase(daysData[idx]);
+    }
+
+    function calculateKitchenForecast() {
+      const occ = Number(document.getElementById('fcOccRooms').value) || 0;
+      const totTurnout = parseFloat(document.getElementById('totTurnout').textContent) || 91.5;
+      document.getElementById('fcTurnoutRate').value = totTurnout.toFixed(1) + '%';
+
+      const estEntitled = occ * 2;
+      const estDiners = Math.round(estEntitled * (totTurnout / 100));
+      const bufferCook = Math.round(estDiners * 1.05);
+
+      document.getElementById('fcEstEntitled').textContent = estEntitled + ' Pax';
+      document.getElementById('fcTargetDiners').textContent = estDiners + ' Pax';
+      document.getElementById('fcBufferCook').textContent = bufferCook + ' Porsi';
+    }
+
+    function printExecutiveReport() {
+      window.print();
     }
 
     function switchTab(tabId) {
@@ -1655,9 +1625,7 @@
       document.getElementById(`tabContent-${tabId}`).classList.remove('hidden');
       document.getElementById(`tabBtn-${tabId}`).className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-brand-600 text-white font-extrabold transition shadow-sm text-center';
 
-      if (tabId === 'dashboard') {
-        renderTable();
-      }
+      if (tabId === 'dashboard') renderTable();
     }
 
     function changePeriod() {
@@ -1669,35 +1637,26 @@
       loadDataFromSupabase();
     }
 
-    function getMonthName(m) {
-      const names = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-      return names[m];
-    }
-
-    function exportCSV() {
-      let csv = 'Date,Day,Occupied Rooms,RO Rooms,Comp + HU Rooms,Comp + HU Pax,In-House Guests,PMS Incl,Comp VIP,Total Entitled,In-House Seated,Extra Adult,Kids,Total Served,Variance,No-Show,Leakage Over-Pax,Turnout Ratio,Breakfast Allocation,Walk-in Revenue,Leakage Loss,Est Food Cost,Remarks,Cashier,Supervisor\n';
-
-      daysData.forEach(d => {
-        const c = computeDayRecord(d);
-        csv += `"${c.date}","${c.dayName}","${c.occ || 0}","${c.ro || 0}","${c.compRms || 0}","${c.compPax || 0}","${c.inh || 0}","${c.pms || 0}","${c.comp || 0}","${c.entitled || 0}","${c.seated || 0}","${c.walkin || 0}","${c.kids || 0}","${c.served || 0}","${c.variance || 0}","${c.noShow || 0}","${c.leakage || 0}","${(c.turnout * 100 || 0).toFixed(1)}%","${c.effectiveAlloc || 0}","${c.walkinRev || 0}","${c.leakLoss || 0}","${c.foodCost || 0}","${c.remarks || ''}","${c.cashier || ''}","${c.supervisor || ''}"\n`;
-      });
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.setAttribute('download', `PHB_Breakfast_Reconciliation_${currentMonth}_${currentYear}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
+      // Set otomatis bulan & tahun berjalan saat aplikasi dibuka
+      const liveNow = new Date();
+      currentMonth = liveNow.getMonth() + 1;
+      currentYear = liveNow.getFullYear();
+
+      populateYearOptions();
       document.getElementById('selMonth').value = currentMonth;
       document.getElementById('selYear').value = currentYear;
       document.getElementById('periodBadge').textContent = `${getMonthName(currentMonth)} ${currentYear}`;
+
       initMonthData();
       updateRateSettings();
-      loadDataFromSupabase();
+      loadDataFromSupabase().then(() => {
+        // Scroll otomatis ke kartu hari ini di tampilan HP jika ada
+        const todayCard = document.getElementById('todayMobileCard');
+        if (todayCard && window.innerWidth < 1024) {
+          todayCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
     });
   </script>
 </body>
